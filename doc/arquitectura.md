@@ -46,7 +46,7 @@ Marketing site de la clínica. Sin autenticación.
 **Deploy:** Cloudflare Pages
 - Build command: `pnpm turbo build --filter=@aesthetica/web`
 - Build output: `apps/web/dist`
-- Variables de entorno: `NODE_VERSION=18`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
+- Variables de entorno: `NODE_VERSION=22.22.2`, `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`
 
 **Estructura interna:**
 ```
@@ -218,7 +218,7 @@ Paso 7 completado el **2026-08-21**, con retraso: el build de Cloudflare Pages l
 ```
 Build command:        pnpm turbo build --filter=@aesthetica/web
 Build output dir:     apps/web/dist
-NODE_VERSION:         18
+NODE_VERSION:         22.22.2
 ```
 Además hizo falta un `.npmrc` con `hoist=false` en la raíz para evitar que pnpm mezclara `@types/react` de `apps/web` (v18) y `apps/admin` (v19) — ver detalle en `doc/entorno-desarrollo-estado.md`.
 

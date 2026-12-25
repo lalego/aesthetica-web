@@ -2,6 +2,10 @@
 
 Contexto de decisiones y problemas pasados. **No son instrucciones**: lo vigente está en `CLAUDE.md` y en `docs/`. Hay más detalle de la puesta en marcha inicial en `entorno-desarrollo-estado.md`.
 
+## 2026-12-25 — Node 22 en Cloudflare Pages
+
+Los builds de Cloudflare empezaron a fallar en `Preparing pnpm` con `URL.parse is not a function`: corepack 0.37 exige Node ^22.22.2 y el proyecto tenía `NODE_VERSION=18`. No era un fallo del código (el build local con Node 22 pasaba). Se cambió `NODE_VERSION` a `22.22.2` en Production y Preview desde el panel. La versión exacta es la mínima que pide corepack; con solo `22` podría instalarse una 22 anterior.
+
 ## 2026-08-21 — Pipeline de Cloudflare Pages reparado
 
 Llevaba ~1 mes roto desde la migración a monorepo. El sitio seguía sirviendo el último build bueno. Había tres causas:
