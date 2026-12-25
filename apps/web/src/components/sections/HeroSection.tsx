@@ -16,7 +16,7 @@ const HERO = {
     book: 'Agendar cita',
     see: 'Ver tratamientos',
     stats: statsFor('es', ['Años de experiencia', 'Clientes satisfechos', 'Tratamientos']),
-    imgAlt: 'Mujer relajada con los ojos cerrados bajo una luz cálida dorada',
+    imgAlt: 'Mujer relajada con los ojos cerrados en un bosque con luz dorada',
     badge: ['Próxima disponibilidad', 'Esta semana · Ruzafa'],
   },
   en: {
@@ -26,7 +26,7 @@ const HERO = {
     book: 'Book now',
     see: 'See treatments',
     stats: statsFor('en', ['Years of experience', 'Happy clients', 'Treatments']),
-    imgAlt: 'Relaxed woman with closed eyes in warm golden light',
+    imgAlt: 'Relaxed woman with closed eyes in a forest in golden light',
     badge: ['Next availability', 'This week · Ruzafa'],
   },
   uk: {
@@ -36,7 +36,7 @@ const HERO = {
     book: 'Записатися',
     see: 'Усі процедури',
     stats: statsFor('uk', ['Років досвіду', 'Задоволених клієнтів', 'Процедур']),
-    imgAlt: 'Розслаблена жінка із заплющеними очима в теплому золотистому світлі',
+    imgAlt: 'Розслаблена жінка із заплющеними очима в лісі в золотистому світлі',
     badge: ['Найближчий вільний час', 'Цього тижня · Руссафа'],
   },
 }
@@ -46,82 +46,81 @@ export const HeroSection = ({ onBookingClick }: HeroSectionProps) => {
   const t = HERO[lang]
 
   return (
-    <section className="relative bg-stone-50 min-h-screen flex items-start lg:items-center overflow-hidden">
-      {/* Sutil degradado decorativo */}
-      <div className="absolute inset-0 bg-gradient-to-br from-gold-50 via-stone-50 to-stone-100 pointer-events-none" />
+    <section className="relative min-h-screen flex items-start lg:items-center overflow-hidden bg-[#3b3a1c]">
+      {/* Chica tumbada en el bosque: la cara a la derecha (abajo en móvil) y el
+          bosque desenfocado donde va el texto. La panorámica es muy ancha para
+          que en pantallas normales solo se recorte bosque por la izquierda.
+          Es el LCP: prioridad y sin lazy. */}
+      <picture>
+        <source
+          media="(min-width: 1024px)"
+          srcSet="/img/hero-cara-1600.webp 1600w, /img/hero-cara-2560.webp 2560w"
+          sizes="100vw"
+        />
+        <img
+          src="/img/hero-cara-m-900.webp"
+          width={900}
+          height={1600}
+          alt={t.imgAlt}
+          {...{ fetchpriority: 'high' }}
+          className="absolute inset-0 w-full h-full object-cover object-bottom lg:object-right"
+        />
+      </picture>
 
-      <div className="relative max-w-6xl mx-auto px-6 pt-52 pb-16 lg:py-24 grid lg:grid-cols-2 gap-16 items-center">
-        <div className="space-y-8">
+      {/* Velo para el texto blanco: arriba en móvil, a la izquierda en escritorio. */}
+      <div className="absolute inset-0 bg-gradient-to-b from-[#1e2414]/80 via-[#1e2414]/40 to-transparent lg:bg-gradient-to-r lg:from-[#1e2414]/80 lg:via-[#1e2414]/35 lg:to-transparent pointer-events-none" />
+
+      <div className="relative w-full max-w-6xl mx-auto px-6 pt-40 pb-16 lg:pt-40 lg:pb-24">
+        <div className="max-w-xl space-y-8">
           <div className="flex justify-center lg:justify-start">
-            <h1 className="inline-block text-gold-500 font-medium tracking-widest text-xs uppercase border border-gold-200 bg-gold-50 px-4 py-1.5 rounded-[15px]">
+            <h1 className="inline-block text-white font-medium tracking-widest text-xs uppercase border border-white/40 bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-[15px]">
               {t.h1}
             </h1>
           </div>
 
-          <p className="text-4xl lg:text-6xl font-light text-neutral-800 leading-tight">
+          <p className="text-4xl lg:text-6xl font-light text-white leading-tight drop-shadow-sm">
             {t.slogan[0]}{' '}
-            <span className="font-serif italic text-gold-400">{t.slogan[1]}</span>
+            <span className="font-serif italic text-gold-100">{t.slogan[1]}</span>
             <br />{t.slogan[2]}
           </p>
 
-          <p className="text-lg text-neutral-500 leading-relaxed max-w-md">{t.text}</p>
+          <p className="text-lg text-white/85 leading-relaxed max-w-md">{t.text}</p>
 
           <div className="flex flex-wrap gap-4 pt-2">
             <button
               onClick={onBookingClick}
-              className="bg-gold-400 text-white px-8 py-3.5 rounded-[15px] hover:bg-gold-500 transition-all duration-300 flex items-center gap-2 group shadow-md shadow-gold-200"
+              className="bg-white text-neutral-900 px-8 py-3.5 rounded-[15px] hover:bg-gold-100 transition-all duration-300 flex items-center gap-2 group shadow-md"
             >
               {t.book}
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
             </button>
             <Link
               to={PATHS.treatments[lang]}
-              className="border border-neutral-300 text-neutral-600 px-8 py-3.5 rounded-[15px] hover:border-gold-300 hover:text-gold-500 transition-colors"
+              className="border border-white/60 text-white px-8 py-3.5 rounded-[15px] hover:bg-white/10 transition-colors"
             >
               {t.see}
             </Link>
           </div>
 
           {/* Sellos de confianza */}
-          <div className="flex items-center gap-6 pt-4 border-t border-neutral-200">
+          <div className="flex items-center gap-6 pt-4 border-t border-white/25">
             {t.stats.map(({ value, label }, i) => (
               <div key={label} className="contents">
-                {i > 0 && <div className="w-px h-8 bg-neutral-200" />}
+                {i > 0 && <div className="w-px h-8 bg-white/25" />}
                 <div className="text-center">
-                  <p className="text-2xl font-light text-neutral-800">{value}</p>
-                  <p className="text-xs text-neutral-400 mt-0.5">{label}</p>
+                  <p className="text-2xl font-light text-white">{value}</p>
+                  <p className="text-xs text-white/70 mt-0.5">{label}</p>
                 </div>
               </div>
             ))}
           </div>
         </div>
+      </div>
 
-        {/* Imagen hero: es el LCP, así que se carga con prioridad y sin lazy */}
-        <div className="relative">
-          <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl">
-            <img
-              src="/img/hero-clinic-1200.webp"
-              srcSet="/img/hero-clinic-700.webp 700w, /img/hero-clinic-1200.webp 1200w"
-              sizes="(min-width: 1024px) 540px, 100vw"
-              width={1200}
-              height={1500}
-              alt={t.imgAlt}
-              {...{ fetchpriority: 'high' }}
-              className="w-full h-full object-cover"
-            />
-            {/* Overlay dorado sutil */}
-            <div className="absolute inset-0 bg-gradient-to-t from-gold-900/20 to-transparent" />
-          </div>
-
-          {/* Badge flotante */}
-          <div className="absolute -bottom-5 -left-5 bg-white px-6 py-4 rounded-2xl shadow-xl border border-neutral-100">
-            <p className="text-xs text-neutral-400 mb-0.5">{t.badge[0]}</p>
-            <p className="text-sm font-medium text-neutral-800">{t.badge[1]}</p>
-          </div>
-
-          {/* Decoración circular */}
-          <div className="absolute -top-4 -right-4 w-24 h-24 rounded-full bg-gold-100 opacity-60 blur-xl pointer-events-none" />
-        </div>
+      {/* Disponibilidad, abajo a la derecha en escritorio */}
+      <div className="hidden lg:block absolute bottom-10 right-10 bg-white/15 backdrop-blur-md px-6 py-4 rounded-2xl border border-white/30 text-white">
+        <p className="text-xs text-white/75 mb-0.5">{t.badge[0]}</p>
+        <p className="text-sm font-medium">{t.badge[1]}</p>
       </div>
     </section>
   )

@@ -1,6 +1,5 @@
-import { Sparkles, UserCheck, BadgeCheck } from 'lucide-react'
+import { Sparkles, HeartHandshake, BadgeCheck } from 'lucide-react'
 import { useLang } from '@/i18n'
-import { statsFor } from '@/content/pages'
 
 const LANGUAGES = [
   { code: 'es', label: 'Español' },
@@ -21,7 +20,6 @@ const ABOUT = {
       'Con tecnología de vanguardia y un trato cercano y honesto, Alena acompaña a cada cliente en su proceso, desde la primera consulta hasta el resultado final.',
     ],
     imgAlt: 'Cabina de tratamientos del estudio AestheticA en Ruzafa, València',
-    stats: statsFor('es', ['Años de experiencia', 'Clientes satisfechos', 'Tratamientos disponibles']),
     valuesTitle: 'Nuestra filosofía',
     values: [
       {
@@ -31,10 +29,10 @@ const ABOUT = {
           'Equipos de última generación y protocolos actualizados para ofrecerte resultados reales y duraderos.',
       },
       {
-        icon: UserCheck,
-        title: 'Atención completamente personalizada',
+        icon: HeartHandshake,
+        title: 'Trato cercano y honesto',
         description:
-          'Tu piel, tu historia, tus objetivos. Cada visita comienza con una valoración para adaptar cada paso a ti.',
+          'Te decimos con sinceridad qué puede funcionar en tu caso y qué no, sin venderte tratamientos que no necesitas.',
       },
       {
         icon: BadgeCheck,
@@ -61,7 +59,6 @@ const ABOUT = {
       'With cutting-edge technology and a warm, honest approach, Alena guides every client through the process, from the first consultation to the final result.',
     ],
     imgAlt: 'Treatment room at the AestheticA studio in Ruzafa, Valencia',
-    stats: statsFor('en', ['Years of experience', 'Happy clients', 'Treatments available']),
     valuesTitle: 'Our philosophy',
     values: [
       {
@@ -71,10 +68,10 @@ const ABOUT = {
           'Latest-generation equipment and up-to-date protocols for real, long-lasting results.',
       },
       {
-        icon: UserCheck,
-        title: 'Fully personalised care',
+        icon: HeartHandshake,
+        title: 'Warm, honest care',
         description:
-          'Your skin, your story, your goals. Every visit starts with an assessment so each step is adapted to you.',
+          "We tell you honestly what can work for you and what can't, without selling you treatments you don't need.",
       },
       {
         icon: BadgeCheck,
@@ -101,7 +98,6 @@ const ABOUT = {
       'Завдяки передовим технологіям і щирому, уважному ставленню Альона супроводжує кожну клієнтку від першої консультації до кінцевого результату.',
     ],
     imgAlt: 'Кабінет процедур студії AestheticA в Руссафі, Валенсія',
-    stats: statsFor('uk', ['Років досвіду', 'Задоволених клієнтів', 'Доступних процедур']),
     valuesTitle: 'Наша філософія',
     values: [
       {
@@ -111,10 +107,10 @@ const ABOUT = {
           'Обладнання нового покоління та сучасні протоколи для справжніх і тривалих результатів.',
       },
       {
-        icon: UserCheck,
-        title: 'Повністю індивідуальний підхід',
+        icon: HeartHandshake,
+        title: 'Щирий і чесний підхід',
         description:
-          'Ваша шкіра, ваша історія, ваші цілі. Кожен візит починається з консультації, щоб кожен крок підходив саме вам.',
+          'Чесно кажемо, що може спрацювати саме у вашому випадку, а що ні, і не продаємо процедур, які вам не потрібні.',
       },
       {
         icon: BadgeCheck,
@@ -168,16 +164,6 @@ export const AboutSection = () => {
               className="w-full h-full object-cover object-top"
             />
           </div>
-        </div>
-
-        {/* Stats */}
-        <div className="grid grid-cols-3 gap-6 border-y border-neutral-100 py-12">
-          {c.stats.map(({ value, label }) => (
-            <div key={label} className="text-center space-y-1">
-              <p className="text-4xl font-light text-neutral-900">{value}</p>
-              <p className="text-sm text-neutral-500">{label}</p>
-            </div>
-          ))}
         </div>
 
         {/* Valores */}

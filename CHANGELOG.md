@@ -17,6 +17,10 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 ### Novedades
 - Avisos de nuevas reservas por correo (Resend) y WhatsApp (Cloud API), pendientes de configurar las credenciales y activar la migración en producción.
 - **Versión en ucraniano** en `/ua`: todas las páginas, los tratamientos y el formulario de reserva. El menú muestra las banderas de los otros dos idiomas.
+- Tratamientos de la portada agrupados por áreas (faciales, depilación láser, corporales, masajes, novias y regalos), cada una con su foto y sus tratamientos destacados. El catálogo completo con filtros sigue en la página de tratamientos.
+- Sección "¿Te suena?" en la portada: lo que nota la clienta, cómo trabajamos y tres pilares (valoración, plan a medida, resultados naturales).
+- "Quiénes somos": el valor "Atención completamente personalizada" pasa a ser "Trato cercano y honesto" (para no repetir la sección "¿Te suena?") y se quitan las cifras, que ya salen en el hero.
+- Llamada final en la portada, antes del formulario de reserva: una frase y un botón que lleva a agendar cita.
 
 ### Cambios
 - Los precios se muestran con el símbolo € en todos los idiomas.

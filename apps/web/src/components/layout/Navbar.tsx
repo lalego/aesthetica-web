@@ -87,10 +87,9 @@ export const Navbar = () => {
   return (
     <header
       className={cn(
-        'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        scrolled
-          ? 'bg-white/95 backdrop-blur-sm shadow-sm border-b border-neutral-100'
-          : 'bg-transparent'
+        // Barra siempre en blanco puro (`white` en Tailwind es crema), también sobre la foto del hero.
+        'fixed top-0 left-0 right-0 z-50 bg-[#ffffff] transition-shadow duration-300',
+        scrolled && 'shadow-sm border-b border-neutral-100'
       )}
     >
       <nav className="relative max-w-6xl mx-auto px-6 h-32 flex items-center justify-between">

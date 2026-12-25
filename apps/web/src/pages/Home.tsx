@@ -2,8 +2,10 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { PageLayout } from '@/components/layout/PageLayout'
 import { HeroSection } from '@/components/sections/HeroSection'
-import { TreatmentsSection } from '@/components/sections/TreatmentsSection'
+import { AreasSection } from '@/components/sections/AreasSection'
+import { WhySection } from '@/components/sections/WhySection'
 import { AboutSection } from '@/components/sections/AboutSection'
+import { CtaSection } from '@/components/sections/CtaSection'
 import { BookingSection } from '@/components/sections/BookingSection'
 import { ContactSection } from '@/components/sections/ContactSection'
 
@@ -23,8 +25,10 @@ export const Home = () => {
     <PageLayout>
       <div className="pt-16">
         <HeroSection onBookingClick={handleBookingClick} />
-        <TreatmentsSection />
+        <AreasSection />
+        <WhySection />
         <AboutSection />
+        <CtaSection onBookingClick={handleBookingClick} />
         <BookingSection />
         <ContactSection />
       </div>
