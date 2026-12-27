@@ -168,7 +168,7 @@ export const LANDINGS: Landing[] = [
     copy: {
       es: {
         title: 'Depilación Láser Diodo Cuatri-onda en Valencia (Ruzafa) | AestheticA',
-        description: 'Depilación láser de diodo cuatri-onda para mujer y hombre en Ruzafa, Valencia. Plataforma 3 en 1 con diodo, luz pulsada SHR y ND:YAG. Valoración previa y precios claros.',
+        description: 'Depilación láser de diodo cuatri-onda para mujer y hombre en Ruzafa, Valencia. Efectiva, cómoda y en pocas sesiones, con plataforma 3 en 1. Valoración previa y precios claros.',
         h1: 'Depilación láser diodo cuatri-onda en Valencia',
         intro: [
           'Despídete de la cuchilla y la cera. En nuestro estudio de Ruzafa hacemos depilación láser de diodo cuatri-onda para mujer y hombre, por zonas o de cuerpo completo, con una plataforma 3 en 1 de última generación. También depilamos con luz pulsada (LPL).',
@@ -182,9 +182,15 @@ export const LANDINGS: Landing[] = [
             ],
           },
           {
+            h2: 'Efectiva, cómoda y en pocas sesiones',
+            paragraphs: [
+              'Nuestra plataforma está pensada para dar resultados en pocas sesiones y con la mayor comodidad. La refrigeración continua protege la piel durante el disparo: se nota calor, pero la mayoría de clientas y clientes lo tolera muy bien. El objetivo es una reducción permanente del vello en las zonas tratadas.',
+            ],
+          },
+          {
             h2: 'Cuatro longitudes de onda en una sola máquina',
             paragraphs: [
-              'Nuestro láser de diodo combina cuatro longitudes de onda (755, 808, 940 y 1064 nm). Cada una llega a una profundidad distinta: las más cortas actúan sobre el vello superficial y fino, típico de la cara; las intermedias sirven para la mayoría de pieles y vellos; y la de 1064 nm alcanza el folículo más profundo, la que más ayuda con el vello grueso, como el masculino, o con la piel morena. Al combinarlas en el mismo disparo, adaptamos el tratamiento a tu piel y a tu vello.',
+              'Nuestro láser de diodo combina cuatro longitudes de onda (755, 808, 940 y 1064 nm). Combinamos tres láseres en el mismo disparo: alejandrita (755 nm), diodo (808 nm) y ND:YAG (1064 nm). La alejandrita se absorbe muy bien y es ideal para el folículo superficial y el vello fino, típico de la cara. El diodo (808 y 940 nm) penetra lo justo para la gran mayoría de clientes. Y el ND:YAG llega al folículo más profundo, el que más ayuda con el vello grueso, como el masculino, o con la piel morena. Al combinarlos, adaptamos el tratamiento a tu piel y a tu vello.',
             ],
           },
           {
@@ -196,7 +202,7 @@ export const LANDINGS: Landing[] = [
           {
             h2: 'Sesiones y resultados',
             paragraphs: [
-              'Lo habitual son entre 6 y 10 sesiones, separadas varias semanas según la zona. Desde las primeras sesiones el vello sale más fino y en menor cantidad. Te damos un calendario orientativo en la valoración.',
+              'Lo habitual son entre 6 y 10 sesiones, separadas varias semanas según la zona. Desde las primeras sesiones el vello sale más fino y en menor cantidad. La reducción es permanente en los folículos tratados; el vello que aún no estaba en fase de crecimiento puede aparecer más adelante, y por eso se repiten las sesiones. Te damos un calendario orientativo en la valoración.',
             ],
           },
           {
@@ -233,7 +239,7 @@ export const LANDINGS: Landing[] = [
       },
       en: {
         title: 'Four-Wavelength Diode Laser Hair Removal in Valencia (Ruzafa) | AestheticA',
-        description: 'Four-wavelength diode laser hair removal for women and men in Ruzafa, Valencia. 3-in-1 platform with diode, SHR pulsed light and ND:YAG. Prior assessment and clear prices.',
+        description: 'Four-wavelength diode laser hair removal for women and men in Ruzafa, Valencia. Effective, comfortable and in few sessions, on a 3-in-1 platform. Prior assessment and clear prices.',
         h1: 'Four-wavelength diode laser hair removal in Valencia',
         intro: [
           'Say goodbye to razors and wax. At our studio in Ruzafa we offer four-wavelength diode laser hair removal for women and men, for single areas or full body, on a latest-generation 3-in-1 platform. We also offer IPL hair removal.',
@@ -247,9 +253,15 @@ export const LANDINGS: Landing[] = [
             ],
           },
           {
+            h2: 'Effective, comfortable and in few sessions',
+            paragraphs: [
+              'Our platform is designed to deliver results in few sessions and with maximum comfort. Continuous cooling protects your skin during each pulse: you feel warmth, but most clients tolerate it very well. The goal is permanent hair reduction in the treated areas.',
+            ],
+          },
+          {
             h2: 'Four wavelengths in one machine',
             paragraphs: [
-              'Our diode laser combines four wavelengths (755, 808, 940 and 1064 nm). Each one reaches a different depth: the shorter ones work on fine, superficial hair, typical of the face; the middle ones suit most skin and hair types; and 1064 nm reaches the deepest follicle, which helps most with coarse hair, such as men’s, or with tanned skin. By combining them in the same shot, we adapt the treatment to your skin and your hair.',
+              'Our diode laser combines four wavelengths (755, 808, 940 and 1064 nm). We combine three lasers in the same shot: alexandrite (755 nm), diode (808 nm) and ND:YAG (1064 nm). Alexandrite is very well absorbed and is ideal for superficial follicles and fine hair, typical of the face. The diode (808 and 940 nm) penetrates just enough for the vast majority of clients. And ND:YAG reaches the deepest follicle, which helps most with coarse hair, such as men’s, or with tanned skin. By combining them, we adapt the treatment to your skin and your hair.',
             ],
           },
           {
@@ -261,7 +273,7 @@ export const LANDINGS: Landing[] = [
           {
             h2: 'Sessions and results',
             paragraphs: [
-              'Most people need between 6 and 10 sessions, a few weeks apart depending on the area. From the first sessions hair grows back finer and sparser. We give you an estimated schedule at your assessment.',
+              'Most people need between 6 and 10 sessions, a few weeks apart depending on the area. From the first sessions hair grows back finer and sparser. The reduction is permanent in the treated follicles; hair that was not yet in its growth phase may appear later, which is why sessions are repeated. We give you an estimated schedule at your assessment.',
             ],
           },
           {
@@ -298,7 +310,7 @@ export const LANDINGS: Landing[] = [
       },
       uk: {
         title: 'Діодна лазерна епіляція на чотири довжини хвилі у Валенсії (Руссафа) | AestheticA',
-        description: 'Діодна лазерна епіляція на чотири довжини хвилі для жінок і чоловіків у Руссафі, Валенсія. Платформа 3 в 1: діод, імпульсне світло SHR і ND:YAG. Попередня консультація та зрозумілі ціни.',
+        description: 'Діодна лазерна епіляція на чотири довжини хвилі для жінок і чоловіків у Руссафі, Валенсія. Ефективно, комфортно та за небагато сеансів, на платформі 3 в 1. Попередня консультація та зрозумілі ціни.',
         h1: 'Діодна лазерна епіляція на чотири довжини хвилі у Валенсії',
         intro: [
           'Забудьте про бритву та віск. У нашій студії в Руссафі ми робимо діодну лазерну епіляцію на чотири довжини хвилі для жінок і чоловіків — окремих зон або всього тіла, на сучасній платформі 3 в 1. Також пропонуємо епіляцію імпульсним світлом (IPL).',
@@ -312,9 +324,15 @@ export const LANDINGS: Landing[] = [
             ],
           },
           {
+            h2: 'Ефективно, комфортно та за небагато сеансів',
+            paragraphs: [
+              'Наша платформа створена, щоб давати результат за небагато сеансів і з максимальним комфортом. Постійне охолодження захищає шкіру під час кожного імпульсу: відчувається тепло, але більшість клієнтів переносять процедуру дуже добре. Мета — стійке зменшення росту волосся на оброблених зонах.',
+            ],
+          },
+          {
             h2: 'Чотири довжини хвилі в одному апараті',
             paragraphs: [
-              'Наш діодний лазер поєднує чотири довжини хвилі (755, 808, 940 і 1064 нм). Кожна досягає різної глибини: коротші діють на тонке поверхневе волосся, типове для обличчя; середні підходять для більшості типів шкіри й волосся; а 1064 нм сягає найглибшого фолікула, що найбільше допомагає з грубим волоссям, наприклад чоловічим, або зі смаглявою шкірою. Поєднуючи їх в одному імпульсі, ми підлаштовуємо процедуру під вашу шкіру та волосся.',
+              'Наш діодний лазер поєднує чотири довжини хвилі (755, 808, 940 і 1064 нм). Ми поєднуємо три лазери в одному імпульсі: александрит (755 нм), діод (808 нм) і ND:YAG (1064 нм). Александрит добре поглинається й ідеально підходить для поверхневих фолікулів і тонкого волосся, типового для обличчя. Діод (808 і 940 нм) проникає саме настільки, наскільки потрібно більшості клієнтів. А ND:YAG сягає найглибшого фолікула, що найбільше допомагає з грубим волоссям, наприклад чоловічим, або зі смаглявою шкірою. Поєднуючи їх, ми підлаштовуємо процедуру під вашу шкіру та волосся.',
             ],
           },
           {
@@ -326,7 +344,7 @@ export const LANDINGS: Landing[] = [
           {
             h2: 'Сеанси та результати',
             paragraphs: [
-              'Зазвичай потрібно від 6 до 10 сеансів з інтервалом у кілька тижнів залежно від зони. Уже після перших сеансів волосся стає тоншим і рідшим. Орієнтовний графік ми складемо на консультації.',
+              'Зазвичай потрібно від 6 до 10 сеансів з інтервалом у кілька тижнів залежно від зони. Уже після перших сеансів волосся стає тоншим і рідшим. Зменшення росту стійке в оброблених фолікулах; волосся, яке ще не було у фазі росту, може з’явитися пізніше — тому сеанси повторюють. Орієнтовний графік ми складемо на консультації.',
             ],
           },
           {
