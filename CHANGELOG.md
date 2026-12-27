@@ -22,6 +22,7 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 - "Quiénes somos": el valor "Atención completamente personalizada" pasa a ser "Trato cercano y honesto" (para no repetir la sección "¿Te suena?") y se quitan las cifras, que ya salen en el hero.
 - Llamada final en la portada, antes del formulario de reserva: una frase y un botón que lleva a agendar cita.
 - Servicio nuevo **Suelo Pélvico Saludable** (bienestar, 30 min, 45 €, para mujeres y hombres) con su propia página, "Salud mujer y hombre" (`/salud-mujer-hombre`). Aparece como sexta área en la portada, con una foto de Pexels (Kampus Production, licencia libre). Requiere ejecutar la migración `20261227_suelo_pelvico.sql` en producción.
+- Depilación láser: la página destaca el láser de diodo cuatri-onda y la plataforma 3 en 1 (diodo, luz pulsada SHR-OPT y ND:YAG), y se corrige la comparación con la luz pulsada.
 
 ### Cambios
 - Los precios se muestran con el símbolo € en todos los idiomas.

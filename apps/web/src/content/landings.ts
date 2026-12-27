@@ -167,11 +167,11 @@ export const LANDINGS: Landing[] = [
     match: { categories: ['laser'] },
     copy: {
       es: {
-        title: 'Depilación Láser Diodo en Valencia (Ruzafa) | AestheticA',
-        description: 'Depilación láser diodo para mujer y hombre en Ruzafa, Valencia. Por zonas o cuerpo completo. Valoración previa y precios claros.',
-        h1: 'Depilación láser diodo en Valencia',
+        title: 'Depilación Láser Diodo Cuatri-onda en Valencia (Ruzafa) | AestheticA',
+        description: 'Depilación láser de diodo cuatri-onda para mujer y hombre en Ruzafa, Valencia. Plataforma 3 en 1 con diodo, luz pulsada SHR y ND:YAG. Valoración previa y precios claros.',
+        h1: 'Depilación láser diodo cuatri-onda en Valencia',
         intro: [
-          'Despídete de la cuchilla y la cera. En nuestro estudio de Ruzafa hacemos depilación láser de diodo para mujer y hombre, por zonas o de cuerpo completo, y también depilación con luz pulsada (LPL).',
+          'Despídete de la cuchilla y la cera. En nuestro estudio de Ruzafa hacemos depilación láser de diodo cuatri-onda para mujer y hombre, por zonas o de cuerpo completo, con una plataforma 3 en 1 de última generación. También depilamos con luz pulsada (LPL).',
           'Antes de la primera sesión revisamos tu tipo de piel y de vello para ajustar los parámetros y decirte cuántas sesiones vas a necesitar.',
         ],
         sections: [
@@ -179,6 +179,18 @@ export const LANDINGS: Landing[] = [
             h2: '¿Cómo funciona el láser de diodo?',
             paragraphs: [
               'El láser emite una luz que absorbe la melanina del vello. Ese calor llega al folículo y reduce su capacidad de volver a producir pelo. Por eso funciona mejor con vello oscuro, y por eso hacen falta varias sesiones: solo actúa sobre el vello que está en fase de crecimiento.',
+            ],
+          },
+          {
+            h2: 'Cuatro longitudes de onda en una sola máquina',
+            paragraphs: [
+              'Nuestro láser de diodo combina cuatro longitudes de onda (755, 808, 940 y 1064 nm). Cada una llega a una profundidad distinta: las más cortas actúan sobre el vello superficial y fino, típico de la cara; las intermedias sirven para la mayoría de pieles y vellos; y la de 1064 nm alcanza el folículo más profundo, la que más ayuda con el vello grueso, como el masculino, o con la piel morena. Al combinarlas en el mismo disparo, adaptamos el tratamiento a tu piel y a tu vello.',
+            ],
+          },
+          {
+            h2: 'Una plataforma 3 en 1',
+            paragraphs: [
+              'La máquina reúne tres tecnologías: el láser de diodo cuatri-onda, la luz pulsada SHR-OPT y el láser ND:YAG. La tecnología SHR trabaja con un barrido en movimiento, con hasta 10 disparos por segundo, y la refrigeración por agua y aire cuida tu piel durante toda la sesión. El resultado son sesiones más cómodas y rápidas, y un tratamiento que podemos ajustar a cada zona.',
             ],
           },
           {
@@ -215,16 +227,16 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: '¿Qué diferencia hay entre láser de diodo y luz pulsada?',
-            a: 'El diodo emite una sola longitud de onda muy concentrada y suele necesitar menos sesiones. La luz pulsada (LPL) abarca un espectro más amplio y es una alternativa para zonas pequeñas o determinados tipos de piel.',
+            a: 'El láser de diodo emite una luz muy concentrada en longitudes de onda concretas, y el nuestro combina cuatro, lo que suele reducir el número de sesiones. La luz pulsada (SHR-OPT o LPL) abarca un espectro más amplio y es una alternativa para zonas pequeñas o determinados tipos de piel.',
           },
         ],
       },
       en: {
-        title: 'Laser Hair Removal in Valencia (Ruzafa) | AestheticA',
-        description: 'Diode laser hair removal for women and men in Ruzafa, Valencia. Single areas or full body. Prior assessment and clear prices.',
-        h1: 'Diode laser hair removal in Valencia',
+        title: 'Four-Wavelength Diode Laser Hair Removal in Valencia (Ruzafa) | AestheticA',
+        description: 'Four-wavelength diode laser hair removal for women and men in Ruzafa, Valencia. 3-in-1 platform with diode, SHR pulsed light and ND:YAG. Prior assessment and clear prices.',
+        h1: 'Four-wavelength diode laser hair removal in Valencia',
         intro: [
-          'Say goodbye to razors and wax. At our studio in Ruzafa we offer diode laser hair removal for women and men, for single areas or full body, as well as IPL hair removal.',
+          'Say goodbye to razors and wax. At our studio in Ruzafa we offer four-wavelength diode laser hair removal for women and men, for single areas or full body, on a latest-generation 3-in-1 platform. We also offer IPL hair removal.',
           'Before your first session we check your skin and hair type to adjust the settings and tell you how many sessions you will need.',
         ],
         sections: [
@@ -232,6 +244,18 @@ export const LANDINGS: Landing[] = [
             h2: 'How does diode laser work?',
             paragraphs: [
               'The laser emits light that is absorbed by the melanin in the hair. The heat reaches the follicle and reduces its ability to grow new hair. That is why it works best on dark hair, and why several sessions are needed: it only acts on hair in its growth phase.',
+            ],
+          },
+          {
+            h2: 'Four wavelengths in one machine',
+            paragraphs: [
+              'Our diode laser combines four wavelengths (755, 808, 940 and 1064 nm). Each one reaches a different depth: the shorter ones work on fine, superficial hair, typical of the face; the middle ones suit most skin and hair types; and 1064 nm reaches the deepest follicle, which helps most with coarse hair, such as men’s, or with tanned skin. By combining them in the same shot, we adapt the treatment to your skin and your hair.',
+            ],
+          },
+          {
+            h2: 'A 3-in-1 platform',
+            paragraphs: [
+              'The machine brings together three technologies: the four-wavelength diode laser, SHR-OPT pulsed light and the ND:YAG laser. SHR works with a moving scan, with up to 10 shots per second, and water and air cooling looks after your skin throughout the session. The result is more comfortable, faster sessions and a treatment we can adjust to each area.',
             ],
           },
           {
@@ -268,16 +292,16 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: 'What is the difference between diode laser and IPL?',
-            a: 'Diode laser emits a single, highly concentrated wavelength and usually needs fewer sessions. IPL covers a broader spectrum and is an alternative for small areas or certain skin types.',
+            a: 'Diode laser emits highly concentrated light at specific wavelengths, and ours combines four, which usually reduces the number of sessions. Pulsed light (SHR-OPT or IPL) covers a broader spectrum and is an alternative for small areas or certain skin types.',
           },
         ],
       },
       uk: {
-        title: 'Лазерна епіляція у Валенсії (Руссафа) | AestheticA',
-        description: 'Діодна лазерна епіляція для жінок і чоловіків у Руссафі, Валенсія. Окремі зони або все тіло. Попередня консультація та зрозумілі ціни.',
-        h1: 'Діодна лазерна епіляція у Валенсії',
+        title: 'Діодна лазерна епіляція на чотири довжини хвилі у Валенсії (Руссафа) | AestheticA',
+        description: 'Діодна лазерна епіляція на чотири довжини хвилі для жінок і чоловіків у Руссафі, Валенсія. Платформа 3 в 1: діод, імпульсне світло SHR і ND:YAG. Попередня консультація та зрозумілі ціни.',
+        h1: 'Діодна лазерна епіляція на чотири довжини хвилі у Валенсії',
         intro: [
-          'Забудьте про бритву та віск. У нашій студії в Руссафі ми робимо діодну лазерну епіляцію для жінок і чоловіків — окремих зон або всього тіла, а також епіляцію імпульсним світлом (IPL).',
+          'Забудьте про бритву та віск. У нашій студії в Руссафі ми робимо діодну лазерну епіляцію на чотири довжини хвилі для жінок і чоловіків — окремих зон або всього тіла, на сучасній платформі 3 в 1. Також пропонуємо епіляцію імпульсним світлом (IPL).',
           'Перед першим сеансом ми оцінюємо тип вашої шкіри та волосся, щоб налаштувати параметри й сказати, скільки сеансів знадобиться.',
         ],
         sections: [
@@ -285,6 +309,18 @@ export const LANDINGS: Landing[] = [
             h2: 'Як працює діодний лазер?',
             paragraphs: [
               'Лазер випромінює світло, яке поглинає меланін волосини. Тепло досягає фолікула й зменшує його здатність знову виробляти волосся. Тому лазер найкраще працює на темному волоссі, і тому потрібно кілька сеансів: він діє лише на волосся у фазі росту.',
+            ],
+          },
+          {
+            h2: 'Чотири довжини хвилі в одному апараті',
+            paragraphs: [
+              'Наш діодний лазер поєднує чотири довжини хвилі (755, 808, 940 і 1064 нм). Кожна досягає різної глибини: коротші діють на тонке поверхневе волосся, типове для обличчя; середні підходять для більшості типів шкіри й волосся; а 1064 нм сягає найглибшого фолікула, що найбільше допомагає з грубим волоссям, наприклад чоловічим, або зі смаглявою шкірою. Поєднуючи їх в одному імпульсі, ми підлаштовуємо процедуру під вашу шкіру та волосся.',
+            ],
+          },
+          {
+            h2: 'Платформа 3 в 1',
+            paragraphs: [
+              'Апарат поєднує три технології: діодний лазер на чотири довжини хвилі, імпульсне світло SHR-OPT і лазер ND:YAG. Технологія SHR працює з рухомим скануванням, до 10 імпульсів на секунду, а водяне й повітряне охолодження дбає про шкіру протягом усього сеансу. Результат — комфортніші та швидші сеанси й процедура, яку можна підлаштувати під кожну зону.',
             ],
           },
           {
@@ -321,7 +357,7 @@ export const LANDINGS: Landing[] = [
           },
           {
             q: 'Чим відрізняється діодний лазер від імпульсного світла?',
-            a: 'Діодний лазер випромінює одну дуже концентровану довжину хвилі й зазвичай потребує менше сеансів. Імпульсне світло (IPL) має ширший спектр і є альтернативою для невеликих зон або певних типів шкіри.',
+            a: 'Діодний лазер випромінює дуже концентроване світло на певних довжинах хвиль, а наш поєднує чотири, що зазвичай зменшує кількість сеансів. Імпульсне світло (SHR-OPT або IPL) має ширший спектр і є альтернативою для невеликих зон або певних типів шкіри.',
           },
         ],
       },

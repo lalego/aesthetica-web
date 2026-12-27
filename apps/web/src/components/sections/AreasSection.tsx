@@ -38,7 +38,7 @@ const AREAS: Area[] = [
     imgAlt: { es: 'Piernas suaves sobre un sillón claro', en: 'Smooth legs on a light armchair', uk: 'Гладенькі ноги на світлому кріслі' },
     text: { es: 'Piel suave, sesión a sesión.', en: 'Smooth skin, session after session.', uk: 'Гладенька шкіра з кожним сеансом.' },
     items: [
-      { label: { es: 'Láser diodo por zonas', en: 'Diode laser by area', uk: 'Діодний лазер за зонами' } },
+      { label: { es: 'Láser diodo cuatri-onda', en: 'Four-wavelength diode laser', uk: 'Діодний лазер на чотири довжини хвилі' } },
       { label: { es: 'Cuerpo completo mujer y hombre', en: 'Full body, women and men', uk: 'Усе тіло, для жінок і чоловіків' } },
       { label: { es: 'Luz pulsada (LPL)', en: 'Pulsed light (IPL)', uk: 'Імпульсне світло (IPL)' } },
     ],
