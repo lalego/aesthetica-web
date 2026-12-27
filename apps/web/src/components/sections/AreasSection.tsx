@@ -38,7 +38,7 @@ const AREAS: Area[] = [
     imgAlt: { es: 'Piernas suaves sobre un sillón claro', en: 'Smooth legs on a light armchair', uk: 'Гладенькі ноги на світлому кріслі' },
     text: { es: 'Efectiva, sin dolor, en pocas sesiones y permanente.', en: 'Effective, painless, in few sessions and permanent.', uk: 'Ефективно, без болю, за небагато сеансів і зі стійким результатом.' },
     items: [
-      { label: { es: 'Láser cuatri-onda', en: 'Four-wavelength laser', uk: 'Лазер на чотири довжини хвилі' } },
+      { label: { es: 'Para todos los fototipos de piel y todo tipo de vello', en: 'For all skin phototypes and all hair types', uk: 'Для всіх фототипів шкіри та всіх типів волосся' } },
       { label: { es: 'Cuerpo completo mujer y hombre', en: 'Full body, women and men', uk: 'Усе тіло, для жінок і чоловіків' } },
     ],
   },

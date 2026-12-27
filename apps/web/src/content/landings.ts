@@ -184,7 +184,7 @@ export const LANDINGS: Landing[] = [
           {
             h2: 'Efectiva, cómoda y en pocas sesiones',
             paragraphs: [
-              'Nuestra plataforma está pensada para dar resultados en pocas sesiones y con la mayor comodidad. La refrigeración continua protege la piel durante el disparo: se nota calor, pero la mayoría de clientas y clientes lo tolera muy bien. El objetivo es una reducción permanente del vello en las zonas tratadas.',
+              'Nuestra plataforma está pensada para dar resultados en pocas sesiones y con la mayor comodidad. La refrigeración continua protege la piel durante el disparo: se nota calor, pero la mayoría de clientas y clientes lo tolera muy bien. El objetivo es una reducción permanente del vello en las zonas tratadas, en todos los fototipos de piel: en la valoración previa ajustamos los parámetros a la tuya.',
             ],
           },
           {
@@ -202,7 +202,7 @@ export const LANDINGS: Landing[] = [
           {
             h2: 'Sesiones y resultados',
             paragraphs: [
-              'Lo habitual son entre 6 y 10 sesiones, separadas varias semanas según la zona. Desde las primeras sesiones el vello sale más fino y en menor cantidad. La reducción es permanente en los folículos tratados; el vello que aún no estaba en fase de crecimiento puede aparecer más adelante, y por eso se repiten las sesiones. Te damos un calendario orientativo en la valoración.',
+              'Lo habitual son entre 6 y 8 sesiones, separadas varias semanas según la zona. Desde las primeras sesiones el vello sale más fino y en menor cantidad. La reducción es permanente en los folículos tratados; el vello que aún no estaba en fase de crecimiento puede aparecer más adelante, y por eso se repiten las sesiones. Te damos un calendario orientativo en la valoración.',
             ],
           },
           {
@@ -255,7 +255,7 @@ export const LANDINGS: Landing[] = [
           {
             h2: 'Effective, comfortable and in few sessions',
             paragraphs: [
-              'Our platform is designed to deliver results in few sessions and with maximum comfort. Continuous cooling protects your skin during each pulse: you feel warmth, but most clients tolerate it very well. The goal is permanent hair reduction in the treated areas.',
+              'Our platform is designed to deliver results in few sessions and with maximum comfort. Continuous cooling protects your skin during each pulse: you feel warmth, but most clients tolerate it very well. The goal is permanent hair reduction in the treated areas, on all skin phototypes: at the prior assessment we adjust the settings to yours.',
             ],
           },
           {
@@ -273,7 +273,7 @@ export const LANDINGS: Landing[] = [
           {
             h2: 'Sessions and results',
             paragraphs: [
-              'Most people need between 6 and 10 sessions, a few weeks apart depending on the area. From the first sessions hair grows back finer and sparser. The reduction is permanent in the treated follicles; hair that was not yet in its growth phase may appear later, which is why sessions are repeated. We give you an estimated schedule at your assessment.',
+              'Most people need between 6 and 8 sessions, a few weeks apart depending on the area. From the first sessions hair grows back finer and sparser. The reduction is permanent in the treated follicles; hair that was not yet in its growth phase may appear later, which is why sessions are repeated. We give you an estimated schedule at your assessment.',
             ],
           },
           {
@@ -326,7 +326,7 @@ export const LANDINGS: Landing[] = [
           {
             h2: 'Ефективно, комфортно та за небагато сеансів',
             paragraphs: [
-              'Наша платформа створена, щоб давати результат за небагато сеансів і з максимальним комфортом. Постійне охолодження захищає шкіру під час кожного імпульсу: відчувається тепло, але більшість клієнтів переносять процедуру дуже добре. Мета — стійке зменшення росту волосся на оброблених зонах.',
+              'Наша платформа створена, щоб давати результат за небагато сеансів і з максимальним комфортом. Постійне охолодження захищає шкіру під час кожного імпульсу: відчувається тепло, але більшість клієнтів переносять процедуру дуже добре. Мета — стійке зменшення росту волосся на оброблених зонах, для всіх фототипів шкіри: на попередній консультації ми налаштуємо параметри під вашу.',
             ],
           },
           {
@@ -344,7 +344,7 @@ export const LANDINGS: Landing[] = [
           {
             h2: 'Сеанси та результати',
             paragraphs: [
-              'Зазвичай потрібно від 6 до 10 сеансів з інтервалом у кілька тижнів залежно від зони. Уже після перших сеансів волосся стає тоншим і рідшим. Зменшення росту стійке в оброблених фолікулах; волосся, яке ще не було у фазі росту, може з’явитися пізніше — тому сеанси повторюють. Орієнтовний графік ми складемо на консультації.',
+              'Зазвичай потрібно від 6 до 8 сеансів з інтервалом у кілька тижнів залежно від зони. Уже після перших сеансів волосся стає тоншим і рідшим. Зменшення росту стійке в оброблених фолікулах; волосся, яке ще не було у фазі росту, може з’явитися пізніше — тому сеанси повторюють. Орієнтовний графік ми складемо на консультації.',
             ],
           },
           {
