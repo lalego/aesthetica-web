@@ -12,6 +12,8 @@ type L = Record<Lang, string>
 interface Area {
   /** Página de categoría en `landings.ts`. */
   landing: string
+  /** Título de la tarjeta si no es el nombre de la página. */
+  title?: L
   img: string
   imgAlt: L
   text: L
@@ -34,6 +36,7 @@ const AREAS: Area[] = [
   },
   {
     landing: 'depilacion-laser',
+    title: { es: 'Depilación láser cuatri-onda', en: 'Four-wavelength laser hair removal', uk: 'Лазерна епіляція на чотири хвилі' },
     img: 'laser',
     imgAlt: { es: 'Piernas suaves sobre un sillón claro', en: 'Smooth legs on a light armchair', uk: 'Гладенькі ноги на світлому кріслі' },
     text: { es: 'Efectiva, sin dolor, en pocas sesiones y permanente.', en: 'Effective, painless, in few sessions and permanent.', uk: 'Ефективно, без болю, за небагато сеансів і зі стійким результатом.' },
@@ -155,7 +158,7 @@ export const AreasSection = () => {
                 <div className="pt-6 space-y-3 flex-1 flex flex-col">
                   <h3 className="text-2xl font-light text-neutral-800">
                     <Link to={href} className="hover:text-gold-500 transition-colors">
-                      {landing?.label[lang]}
+                      {area.title?.[lang] ?? landing?.label[lang]}
                     </Link>
                   </h3>
                   <p className="text-neutral-500 italic font-serif">{area.text[lang]}</p>
