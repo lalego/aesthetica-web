@@ -46,6 +46,7 @@ const EN: Record<string, { name: string; description: string }> = {
   b4:  { name: 'Wellness Moment for Two', description: 'Relaxation experience for two people.' },
   b5:  { name: 'Relaxation Ritual for Two', description: 'Extended wellness ritual for two people.' },
   b6:  { name: 'Gift Card', description: 'Give a unique experience at Estudio AestheticA.' },
+  b7:  { name: 'Healthy Pelvic Floor', description: 'HIFEM electromagnetic chair to tone and strengthen the pelvic floor muscles. For women and men.' },
 }
 
 const UK: Record<string, { name: string; description: string }> = {
@@ -87,6 +88,7 @@ const UK: Record<string, { name: string; description: string }> = {
   b4:  { name: 'Момент релаксу для двох', description: 'Розслаблюючий досвід для двох людей.' },
   b5:  { name: 'Ритуал релаксу для двох', description: 'Розширений ритуал релаксу для двох людей.' },
   b6:  { name: 'Подарунковий сертифікат', description: 'Подаруйте незабутні враження в Estudio AestheticA.' },
+  b7:  { name: 'Здорове тазове дно', description: 'Електромагнітне крісло HIFEM для тонусу та зміцнення м’язів тазового дна. Для жінок і чоловіків.' },
 }
 // ─────────────────────────────────────────────────────────────────
 

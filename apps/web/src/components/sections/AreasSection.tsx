@@ -66,6 +66,17 @@ const AREAS: Area[] = [
     ],
   },
   {
+    landing: 'salud-mujer-hombre',
+    img: 'salud',
+    imgAlt: { es: 'Hombre y mujer sonriéndose al aire libre bajo un cielo azul', en: 'Man and woman smiling at each other outdoors under a blue sky', uk: 'Чоловік і жінка усміхаються одне одному на відкритому повітрі під синім небом' },
+    text: { es: 'Tonifica la musculatura del suelo pélvico.', en: 'Tone your pelvic floor muscles.', uk: 'Тонус м’язів тазового дна.' },
+    items: [
+      { label: { es: 'Suelo pélvico saludable', en: 'Healthy pelvic floor', uk: 'Здорове тазове дно' } },
+      { label: { es: 'Para mujeres y hombres', en: 'For women and men', uk: 'Для жінок і чоловіків' } },
+      { label: { es: 'Sesión de 30 minutos', en: '30-minute session', uk: 'Сеанс 30 хвилин' } },
+    ],
+  },
+  {
     landing: 'novias-y-regalos',
     img: 'novias',
     imgAlt: { es: 'Mujer sonriente al atardecer en la playa', en: 'Smiling woman at sunset on the beach', uk: 'Усміхнена жінка на пляжі під час заходу сонця' },
@@ -175,8 +186,8 @@ export const AreasSection = () => {
             )
           })}
 
-          {/* Sexto hueco: enlace al catálogo completo, en el verde de la llamada final. */}
-          <div className="rounded-3xl bg-[#2f3a22] p-10 flex flex-col justify-center text-center space-y-5 min-h-[20rem]">
+          {/* Última fila: enlace al catálogo completo, en el verde de la llamada final. */}
+          <div className="sm:col-span-2 lg:col-span-3 rounded-3xl bg-[#2f3a22] p-10 flex flex-col justify-center text-center space-y-5 min-h-[14rem]">
             <p className="text-2xl lg:text-3xl font-light text-white font-serif italic">{t.allTitle}</p>
             <p className="text-white/80">{t.allText}</p>
             <div>

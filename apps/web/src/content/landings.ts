@@ -496,11 +496,116 @@ export const LANDINGS: Landing[] = [
     },
   },
   {
+    key: 'salud-mujer-hombre',
+    label: { es: 'Salud mujer y hombre', en: 'Women and men health', uk: 'Здоров’я жінок і чоловіків' },
+    kind: 'category',
+    slug: { es: 'salud-mujer-hombre', en: 'women-and-men-health' },
+    match: { ids: ['b7'] },
+    copy: {
+      es: {
+        title: 'Suelo Pélvico Saludable en Valencia | AestheticA',
+        description: 'Sesión de 30 minutos para tonificar la musculatura del suelo pélvico con tecnología electromagnética HIFEM. Mujeres y hombres. Ruzafa, Valencia.',
+        h1: 'Suelo pélvico saludable en Valencia',
+        intro: [
+          'Una sesión de 30 minutos, sentada y vestida, para tonificar y fortalecer la musculatura del suelo pélvico. Es para mujeres y para hombres.',
+        ],
+        sections: [
+          {
+            h2: 'Cómo funciona',
+            paragraphs: [
+              'Usamos un sillón con tecnología electromagnética HIFEM. Genera contracciones intensas de la musculatura del suelo pélvico, más profundas de las que se consiguen con ejercicio voluntario. No hay que hacer nada: te sientas y la sesión se encarga del resto.',
+            ],
+          },
+          {
+            h2: 'Cuántas sesiones hacen falta',
+            paragraphs: [
+              'Lo habitual es hacer entre 6 y 12 sesiones, a razón de dos o tres por semana. En la primera visita te proponemos un calendario a tu medida.',
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: '¿Es solo para mujeres?',
+            a: 'No. Es un tratamiento de tonificación muscular y está pensado tanto para mujeres como para hombres.',
+          },
+          {
+            q: '¿Hay que desnudarse?',
+            a: 'No. La sesión se hace sentada en el sillón y con la ropa puesta.',
+          },
+        ],
+      },
+      en: {
+        title: 'Healthy Pelvic Floor in Valencia | AestheticA',
+        description: '30-minute session to tone the pelvic floor muscles with HIFEM electromagnetic technology. Women and men. Ruzafa, Valencia.',
+        h1: 'Healthy pelvic floor in Valencia',
+        intro: [
+          'A 30-minute session, seated and fully clothed, to tone and strengthen the pelvic floor muscles. It is for both women and men.',
+        ],
+        sections: [
+          {
+            h2: 'How it works',
+            paragraphs: [
+              'We use a chair with HIFEM electromagnetic technology. It triggers intense contractions of the pelvic floor muscles, deeper than you can reach with voluntary exercise. You do not need to do anything: you sit down and the session does the rest.',
+            ],
+          },
+          {
+            h2: 'How many sessions',
+            paragraphs: [
+              'Typically 6 to 12 sessions, two or three a week. At your first visit we suggest a schedule tailored to you.',
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: 'Is it only for women?',
+            a: 'No. It is a muscle toning treatment designed for both women and men.',
+          },
+          {
+            q: 'Do I need to undress?',
+            a: 'No. The session is done seated in the chair, fully clothed.',
+          },
+        ],
+      },
+      uk: {
+        title: 'Здорове тазове дно у Валенсії | AestheticA',
+        description: 'Сеанс 30 хвилин для тонусу м’язів тазового дна з електромагнітною технологією HIFEM. Для жінок і чоловіків. Руссафа, Валенсія.',
+        h1: 'Здорове тазове дно у Валенсії',
+        intro: [
+          'Сеанс 30 хвилин, сидячи і в одязі, щоб підтягнути та зміцнити м’язи тазового дна. Підходить і жінкам, і чоловікам.',
+        ],
+        sections: [
+          {
+            h2: 'Як це працює',
+            paragraphs: [
+              'Ми використовуємо крісло з електромагнітною технологією HIFEM. Воно викликає інтенсивні скорочення м’язів тазового дна, глибші, ніж під час довільних вправ. Робити нічого не потрібно: ви сідаєте, а сеанс робить решту.',
+            ],
+          },
+          {
+            h2: 'Скільки сеансів потрібно',
+            paragraphs: [
+              'Зазвичай від 6 до 12 сеансів, два-три на тиждень. На першому візиті ми запропонуємо графік саме для вас.',
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: 'Це лише для жінок?',
+            a: 'Ні. Це процедура для тонусу м’язів, розрахована і на жінок, і на чоловіків.',
+          },
+          {
+            q: 'Потрібно роздягатися?',
+            a: 'Ні. Сеанс проходить сидячи в кріслі, в одязі.',
+          },
+        ],
+      },
+    },
+  },
+  {
     key: 'novias-y-regalos',
     label: { es: 'Novias y regalos', en: 'Bridal & gifts', uk: 'Наречені та подарунки' },
     kind: 'category',
     slug: { es: 'novias-y-regalos', en: 'bridal-and-gifts' },
-    match: { categories: ['bienestar'] },
+    match: { categories: ['bienestar'], excludeIds: ['b7'] },
     copy: {
       es: {
         title: 'Packs para Novias y Tarjetas Regalo en Valencia | AestheticA',

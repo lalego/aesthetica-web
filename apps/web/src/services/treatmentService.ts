@@ -426,6 +426,17 @@ export const MOCK_TREATMENTS: Treatment[] = [
     image_url: null,
     created_at: '',
   },
+  {
+    id: 'b7',
+    name: 'Suelo Pélvico Saludable',
+    category: 'bienestar',
+    description: 'Sillón con tecnología electromagnética HIFEM para tonificar y fortalecer la musculatura del suelo pélvico. Para mujeres y hombres.',
+    duration_min: 30,
+    price_eur: 45,
+    is_active: true,
+    image_url: null,
+    created_at: '',
+  },
 ]
 
 // Bonos y precios alternativos publicados en Booksy. También sirven como
