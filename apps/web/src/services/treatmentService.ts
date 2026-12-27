@@ -500,6 +500,25 @@ for (const treatment of MOCK_TREATMENTS) {
   }))
 }
 
+const genderRank = (name: string) => (/hombre/i.test(name) ? 1 : 0)
+
+/**
+ * Orden de la depilación láser: primero las zonas, de la más pequeña a cuerpo completo (precio de menor a mayor),
+ * con las de mujer antes que las de hombre. Los demás tratamientos se quedan donde estaban.
+ */
+export const orderLaser = (treatments: Treatment[]): Treatment[] => {
+  const laser = treatments
+    .filter((t) => t.category === 'laser')
+    .map((t) =>
+      t.variants?.length
+        ? { ...t, variants: [...t.variants].sort((a, b) => genderRank(a.name) - genderRank(b.name) || a.price_eur - b.price_eur) }
+        : t,
+    )
+    .sort((a, b) => (a.price_eur ?? Infinity) - (b.price_eur ?? Infinity) || genderRank(a.name) - genderRank(b.name))
+  let next = 0
+  return treatments.map((t) => (t.category === 'laser' ? laser[next++] : t))
+}
+
 export const fetchTreatments = async (): Promise<Treatment[]> => {
   const activeMocks = MOCK_TREATMENTS.filter((treatment) => treatment.is_active)
   const withVariants = await supabase.select<Treatment[]>(
@@ -507,15 +526,15 @@ export const fetchTreatments = async (): Promise<Treatment[]> => {
     'select=*,variants:treatment_variants(*)&is_active=eq.true&order=category',
   )
 
-  if (!withVariants.error) return withVariants.data ?? activeMocks
+  if (!withVariants.error) return orderLaser(withVariants.data ?? activeMocks)
 
   // Mantiene legible el catálogo si el despliegue de código precede a la migración.
   const legacy = await supabase.select<Treatment[]>(
     'treatments',
     'select=*&is_active=eq.true&order=category',
   )
-  if (!legacy.error) return legacy.data ?? activeMocks
+  if (!legacy.error) return orderLaser(legacy.data ?? activeMocks)
 
   console.warn('[treatmentService] Supabase no disponible, usando mock data:', legacy.error.message)
-  return activeMocks
+  return orderLaser(activeMocks)
 }

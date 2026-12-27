@@ -37,7 +37,7 @@ export const TreatmentCard = ({ treatment: raw, linkToLanding = true }: Treatmen
       <div className="flex flex-1 flex-col p-6">
       {/* Badge de categoría */}
       <span className={cn(
-        'self-start text-sm font-medium px-4 py-1.5 rounded-[15px] mb-4',
+        'self-start text-base font-medium px-4 py-1.5 rounded-[15px] mb-4',
         CATEGORY_COLORS[treatment.category]
       )}>
         {CATEGORY_LABELS[treatment.category][lang]}
@@ -52,11 +52,11 @@ export const TreatmentCard = ({ treatment: raw, linkToLanding = true }: Treatmen
       </h3>
 
       {treatment.description && <div className="mb-4 flex-1">
-        <p className="whitespace-pre-line text-sm leading-relaxed text-neutral-500">{treatment.description.length > 220 ? `${treatment.description.slice(0, 220).trimEnd()}…` : treatment.description}</p>
-        {treatment.description.length > 220 && <details className="mt-2"><summary className="cursor-pointer text-sm font-medium text-gold-600">{READ_MORE[lang]}</summary><p className="mt-2 whitespace-pre-line text-sm leading-relaxed text-neutral-500">{treatment.description}</p></details>}
+        <p className="whitespace-pre-line text-base leading-relaxed text-neutral-500">{treatment.description.length > 220 ? `${treatment.description.slice(0, 220).trimEnd()}…` : treatment.description}</p>
+        {treatment.description.length > 220 && <details className="mt-2"><summary className="cursor-pointer text-base font-medium text-gold-600">{READ_MORE[lang]}</summary><p className="mt-2 whitespace-pre-line text-base leading-relaxed text-neutral-500">{treatment.description}</p></details>}
       </div>}
 
-      {treatment.variants?.some((variant) => variant.is_active) && <ul className="mb-4 space-y-1 border-t border-neutral-100 pt-3 text-sm">{treatment.variants.filter((variant) => variant.is_active).map((variant) => <li key={variant.id} className="flex justify-between gap-3 text-neutral-600"><span>{variant.name} · {variant.duration_min} {MINUTES[lang]}</span><strong className="shrink-0 text-neutral-800">{variant.price_eur.toLocaleString(LOCALES[lang], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })}</strong></li>)}</ul>}
+      {treatment.variants?.some((variant) => variant.is_active) && <ul className="mb-4 space-y-1.5 border-t border-neutral-100 pt-3 text-base">{treatment.variants.filter((variant) => variant.is_active).map((variant) => <li key={variant.id} className="flex justify-between gap-3 text-neutral-600"><span>{variant.name} · {variant.duration_min} {MINUTES[lang]}</span><strong className="shrink-0 text-neutral-800">{variant.price_eur.toLocaleString(LOCALES[lang], { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 })}</strong></li>)}</ul>}
 
       <div className="flex items-center justify-between pt-4 border-t border-neutral-50 mt-auto">
         <div className="flex items-center gap-1.5 text-neutral-400 text-base">
