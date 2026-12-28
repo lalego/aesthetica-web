@@ -490,7 +490,7 @@ insert into treatments (id, name, category, description, duration_min, price_eur
   ('b4', 'Momento de Bienestar para Dos', 'bienestar', 'Experiencia de relajación compartida, ideal para regalar o disfrutar en pareja.', 45, 99, true, null),
   ('b5', 'Ritual de Relax para Dos', 'bienestar', 'Ritual de bienestar extendido para dos personas con masaje y tratamiento facial.', 105, 199, true, null),
   ('b6', 'Tarjeta de Regalo', 'bienestar', 'Regala una experiencia única en Estudio AestheticA a quien más quieras.', 60, 60, true, null),
-  ('b7', 'Suelo Pélvico Saludable', 'bienestar', 'Sillón con tecnología electromagnética HIFEM para tonificar el suelo pélvico. Bienestar íntimo femenino y masculino, para mujeres y hombres. Sesión de unos 30 minutos.', 30, 45, true, null)
+  ('b7', 'Fortalecimiento del Suelo Pélvico', 'bienestar', 'Sillón con tecnología electromagnética HIFEM para tonificar el suelo pélvico. Bienestar íntimo femenino y masculino, para mujeres y hombres. Sesión de unos 30 minutos.', 30, 45, true, null)
 on conflict (id) do nothing;
 
 -- ── Seed: servicios de PdfFormFiller (inactivos, solo para facturar) ──────

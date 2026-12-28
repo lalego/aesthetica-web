@@ -557,9 +557,9 @@ export const LANDINGS: Landing[] = [
     match: { ids: ['b7'] },
     copy: {
       es: {
-        title: 'Suelo Pélvico Saludable en Valencia | AestheticA',
+        title: 'Fortalecimiento del Suelo Pélvico en Valencia | AestheticA',
         description: 'Sesión de 30 minutos para tonificar la musculatura del suelo pélvico con tecnología electromagnética HIFEM. Mujeres y hombres. Ruzafa, Valencia.',
-        h1: 'Suelo pélvico saludable en Valencia',
+        h1: 'Fortalecimiento del suelo pélvico en Valencia',
         intro: [
           'Una sesión de unos 30 minutos, sentada y vestida, para tonificar y fortalecer la musculatura del suelo pélvico y cuidar el bienestar íntimo, femenino y masculino. Es para mujeres y para hombres.',
         ],
@@ -616,9 +616,9 @@ export const LANDINGS: Landing[] = [
         ],
       },
       en: {
-        title: 'Healthy Pelvic Floor in Valencia | AestheticA',
+        title: 'Pelvic Floor Strengthening in Valencia | AestheticA',
         description: '30-minute session to tone the pelvic floor muscles with HIFEM electromagnetic technology. Women and men. Ruzafa, Valencia.',
-        h1: 'Healthy pelvic floor in Valencia',
+        h1: 'Pelvic floor strengthening in Valencia',
         intro: [
           'A session of about 30 minutes, seated and fully clothed, to tone and strengthen the pelvic floor muscles and look after intimate wellbeing, for women and men.',
         ],
@@ -675,9 +675,9 @@ export const LANDINGS: Landing[] = [
         ],
       },
       uk: {
-        title: 'Здорове тазове дно у Валенсії | AestheticA',
+        title: 'Зміцнення тазового дна у Валенсії | AestheticA',
         description: 'Сеанс 30 хвилин для тонусу м’язів тазового дна з електромагнітною технологією HIFEM. Для жінок і чоловіків. Руссафа, Валенсія.',
-        h1: 'Здорове тазове дно у Валенсії',
+        h1: 'Зміцнення тазового дна у Валенсії',
         intro: [
           'Сеанс приблизно 30 хвилин, сидячи і в одязі, щоб підтягнути та зміцнити м’язи тазового дна й подбати про інтимне здоров’я та комфорт. Підходить і жінкам, і чоловікам.',
         ],

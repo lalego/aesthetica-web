@@ -428,7 +428,7 @@ export const MOCK_TREATMENTS: Treatment[] = [
   },
   {
     id: 'b7',
-    name: 'Suelo Pélvico Saludable',
+    name: 'Fortalecimiento del Suelo Pélvico',
     category: 'bienestar',
     description: 'Sillón con tecnología electromagnética HIFEM para tonificar el suelo pélvico. Bienestar íntimo femenino y masculino, para mujeres y hombres. Sesión de unos 30 minutos.',
     duration_min: 30,
