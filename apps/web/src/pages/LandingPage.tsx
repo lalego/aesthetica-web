@@ -47,6 +47,12 @@ export const LandingPage = ({ landing, crumbs }: LandingPageProps) => {
   const copy = landing.copy[lang]
   const { data: treatments = [] } = useTreatments()
   const matched = matchTreatments(landing, treatments)
+  // Al reservar desde esta página, el formulario ya llega con el servicio (o su categoría) elegido.
+  const categories = new Set(matched.map((tr) => tr.category))
+  const preselect = {
+    category: categories.size === 1 ? matched[0].category : undefined,
+    treatmentId: matched.length === 1 ? matched[0].id : undefined,
+  }
 
   const parent = landing.parent ? findLanding(landing.parent) : undefined
   const children = LANDINGS.filter((l) => l.parent === landing.key)
@@ -152,7 +158,7 @@ export const LandingPage = ({ landing, crumbs }: LandingPageProps) => {
         </div>
       </section>
 
-      <BookingSection />
+      <BookingSection preselect={preselect} />
       <ContactSection />
     </PageLayout>
   )

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import type { Resolver } from 'react-hook-form'
@@ -185,7 +185,13 @@ const lazyResolver = (errors: BookingErrors): Resolver<BookingSchema> =>
 
 // ── Componente ────────────────────────────────────────────────────────────────
 
-export const BookingSection = () => {
+/** Tratamiento o categoría que llegan ya elegidos cuando se reserva desde la página de un servicio. */
+export interface BookingPreselect {
+  category?: string
+  treatmentId?: string
+}
+
+export const BookingSection = ({ preselect }: { preselect?: BookingPreselect }) => {
   const lang = useLang()
   const t = COPY[lang]
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error' | 'slot_taken'>('idle')
@@ -236,6 +242,23 @@ export const BookingSection = () => {
   }
 
   const { data: slots, isLoading: slotsLoading } = useAvailableSlots(preferredDate, treatmentId, variantId)
+
+  // Reserva desde la página de un servicio: llega con la categoría y el tratamiento elegidos.
+  // En un efecto y no al renderizar, para que el HTML prerenderizado y el primer render coincidan.
+  const preselectKey = preselect ? `${preselect.category ?? ''}|${preselect.treatmentId ?? ''}` : ''
+  const appliedPreselect = useRef('')
+  useEffect(() => {
+    if (!preselect || !preselectKey || treatments.length === 0 || appliedPreselect.current === preselectKey) return
+    appliedPreselect.current = preselectKey
+    const chosen = treatments.find((treatment) => treatment.id === preselect.treatmentId)
+    setCategory(chosen?.category ?? preselect.category ?? null)
+    if (chosen) {
+      setValue('treatment_id', chosen.id)
+      const choices = chosen.variants?.filter((variant) => variant.is_active) ?? []
+      setValue('variant_id', choices.length === 1 ? choices[0].id : '')
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [preselectKey, treatments])
 
   // Si cambian tratamiento o fecha, la hora elegida antes ya no vale.
   useEffect(() => {
