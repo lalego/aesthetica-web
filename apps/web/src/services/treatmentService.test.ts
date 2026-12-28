@@ -29,4 +29,11 @@ describe('orderLaser', () => {
     ])
     expect(result.map((t) => t.id)).toEqual(['f1', 'l1', 'l2', 'b1', 'l3'])
   })
+
+  it('ordena de menor a mayor precio las variantes de los demás tratamientos', () => {
+    const [pelvico] = orderLaser([
+      treatment('b7', 'Suelo pélvico', 45, 'bienestar', [variant('Bono 10 sesiones', 359), variant('Bono 5 sesiones', 199), variant('Primera sesión promocional', 35), variant('Sesión individual', 45)]),
+    ])
+    expect(pelvico.variants?.map((v) => v.name)).toEqual(['Primera sesión promocional', 'Sesión individual', 'Bono 5 sesiones', 'Bono 10 sesiones'])
+  })
 })

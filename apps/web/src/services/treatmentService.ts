@@ -508,7 +508,8 @@ const genderRank = (name: string) => (/hombre/i.test(name) ? 1 : 0)
 
 /**
  * Orden de la depilación láser: primero las zonas, de la más pequeña a cuerpo completo (precio de menor a mayor),
- * con las de mujer antes que las de hombre. Los demás tratamientos se quedan donde estaban.
+ * con las de mujer antes que las de hombre. Los demás tratamientos se quedan donde estaban, con sus variantes
+ * (sesión, bonos…) de menor a mayor precio.
  */
 export const orderLaser = (treatments: Treatment[]): Treatment[] => {
   const laser = treatments
@@ -520,7 +521,11 @@ export const orderLaser = (treatments: Treatment[]): Treatment[] => {
     )
     .sort((a, b) => (a.price_eur ?? Infinity) - (b.price_eur ?? Infinity) || genderRank(a.name) - genderRank(b.name))
   let next = 0
-  return treatments.map((t) => (t.category === 'laser' ? laser[next++] : t))
+  return treatments.map((t) => {
+    if (t.category === 'laser') return laser[next++]
+    // Supabase no garantiza el orden de las variantes: de menor a mayor precio.
+    return t.variants && t.variants.length > 1 ? { ...t, variants: [...t.variants].sort((a, b) => a.price_eur - b.price_eur) } : t
+  })
 }
 
 export const fetchTreatments = async (): Promise<Treatment[]> => {
