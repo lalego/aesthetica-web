@@ -561,19 +561,42 @@ export const LANDINGS: Landing[] = [
         description: 'Sesión de 30 minutos para tonificar la musculatura del suelo pélvico con tecnología electromagnética HIFEM. Mujeres y hombres. Ruzafa, Valencia.',
         h1: 'Suelo pélvico saludable en Valencia',
         intro: [
-          'Una sesión de 30 minutos, sentada y vestida, para tonificar y fortalecer la musculatura del suelo pélvico. Es para mujeres y para hombres.',
+          'Una sesión de unos 30 minutos, sentada y vestida, para tonificar y fortalecer la musculatura del suelo pélvico y cuidar el bienestar íntimo, femenino y masculino. Es para mujeres y para hombres.',
         ],
         sections: [
           {
-            h2: 'Cómo funciona',
+            h2: 'Tecnología HIFEM avanzada',
             paragraphs: [
-              'Usamos un sillón con tecnología electromagnética HIFEM. Genera contracciones intensas de la musculatura del suelo pélvico, más profundas de las que se consiguen con ejercicio voluntario. No hay que hacer nada: te sientas y la sesión se encarga del resto.',
+              'La tecnología electromagnética focalizada de alta intensidad (HIFEM) penetra profundamente en los músculos del suelo pélvico y provoca contracciones musculares profundas que no se consiguen con otros métodos. No hay que hacer nada: te sientas y la sesión se encarga del resto.',
+            ],
+          },
+          {
+            h2: 'Unas 12.000 contracciones en una sesión',
+            paragraphs: [
+              'Una sola sesión de 28 minutos puede generar aproximadamente 12.000 contracciones de alta intensidad en los músculos del suelo pélvico, más intensas y más profundas que las de los ejercicios de Kegel voluntarios.',
+            ],
+          },
+          {
+            h2: 'Remodelación muscular',
+            paragraphs: [
+              'Activa, mejora y remodela de forma integral el conjunto de músculos del suelo pélvico, ayudando a recuperar la fuerza y la elasticidad muscular.',
+            ],
+          },
+          {
+            h2: '¿A quién está dirigido?',
+            paragraphs: [
+              'Mujeres que quieren tonificar el suelo pélvico.',
+              'Mujeres que quieren recuperar el tono muscular después del embarazo y el parto.',
+              'Hombres que quieren cuidar y fortalecer la musculatura del suelo pélvico.',
+              'Personas de mediana edad o mayores que quieren mantener en forma la musculatura pélvica.',
+              'Adultos que desean mejorar su bienestar íntimo.',
+              'Personas que quieren cuidar su musculatura pélvica con el paso del tiempo.',
             ],
           },
           {
             h2: 'Cuántas sesiones hacen falta',
             paragraphs: [
-              'Lo habitual es hacer entre 6 y 12 sesiones, a razón de dos o tres por semana. En la primera visita te proponemos un calendario a tu medida.',
+              'Lo habitual es hacer entre 6 y 12 sesiones, a razón de dos o tres por semana, según el protocolo y la valoración profesional. En la primera visita te proponemos un calendario a tu medida.',
             ],
           },
         ],
@@ -586,6 +609,10 @@ export const LANDINGS: Landing[] = [
             q: '¿Hay que desnudarse?',
             a: 'No. La sesión se hace sentada en el sillón y con la ropa puesta.',
           },
+          {
+            q: '¿Quién no debería hacerlo?',
+            a: 'No se recomienda en caso de embarazo, marcapasos, implantes ni DIU metálico. Lo comentamos contigo antes de la primera sesión.',
+          },
         ],
       },
       en: {
@@ -593,19 +620,42 @@ export const LANDINGS: Landing[] = [
         description: '30-minute session to tone the pelvic floor muscles with HIFEM electromagnetic technology. Women and men. Ruzafa, Valencia.',
         h1: 'Healthy pelvic floor in Valencia',
         intro: [
-          'A 30-minute session, seated and fully clothed, to tone and strengthen the pelvic floor muscles. It is for both women and men.',
+          'A session of about 30 minutes, seated and fully clothed, to tone and strengthen the pelvic floor muscles and look after intimate wellbeing, for women and men.',
         ],
         sections: [
           {
-            h2: 'How it works',
+            h2: 'Advanced HIFEM technology',
             paragraphs: [
-              'We use a chair with HIFEM electromagnetic technology. It triggers intense contractions of the pelvic floor muscles, deeper than you can reach with voluntary exercise. You do not need to do anything: you sit down and the session does the rest.',
+              'High-intensity focused electromagnetic technology (HIFEM) penetrates deep into the pelvic floor muscles and triggers deep muscle contractions that other methods cannot achieve. You do not need to do anything: you sit down and the session does the rest.',
+            ],
+          },
+          {
+            h2: 'About 12,000 contractions in one session',
+            paragraphs: [
+              'A single 28-minute session can generate approximately 12,000 high-intensity contractions in the pelvic floor muscles, more intense and deeper than voluntary Kegel exercises.',
+            ],
+          },
+          {
+            h2: 'Muscle remodelling',
+            paragraphs: [
+              'It activates, improves and remodels the pelvic floor muscles as a whole, helping to regain muscle strength and elasticity.',
+            ],
+          },
+          {
+            h2: 'Who is it for?',
+            paragraphs: [
+              'Women who want to tone their pelvic floor.',
+              'Women who want to regain muscle tone after pregnancy and childbirth.',
+              'Men who want to look after and strengthen their pelvic floor muscles.',
+              'Middle-aged or older people who want to keep their pelvic muscles in shape.',
+              'Adults who want to improve their intimate wellbeing.',
+              'People who want to look after their pelvic muscles as time goes by.',
             ],
           },
           {
             h2: 'How many sessions',
             paragraphs: [
-              'Typically 6 to 12 sessions, two or three a week. At your first visit we suggest a schedule tailored to you.',
+              'Typically 6 to 12 sessions, two or three a week, depending on the protocol and a professional assessment. At your first visit we suggest a schedule tailored to you.',
             ],
           },
         ],
@@ -618,6 +668,10 @@ export const LANDINGS: Landing[] = [
             q: 'Do I need to undress?',
             a: 'No. The session is done seated in the chair, fully clothed.',
           },
+          {
+            q: 'Who should not do it?',
+            a: 'It is not recommended during pregnancy or with a pacemaker, implants or a metal IUD. We go over this with you before your first session.',
+          },
         ],
       },
       uk: {
@@ -625,19 +679,42 @@ export const LANDINGS: Landing[] = [
         description: 'Сеанс 30 хвилин для тонусу м’язів тазового дна з електромагнітною технологією HIFEM. Для жінок і чоловіків. Руссафа, Валенсія.',
         h1: 'Здорове тазове дно у Валенсії',
         intro: [
-          'Сеанс 30 хвилин, сидячи і в одязі, щоб підтягнути та зміцнити м’язи тазового дна. Підходить і жінкам, і чоловікам.',
+          'Сеанс приблизно 30 хвилин, сидячи і в одязі, щоб підтягнути та зміцнити м’язи тазового дна й подбати про інтимне здоров’я та комфорт. Підходить і жінкам, і чоловікам.',
         ],
         sections: [
           {
-            h2: 'Як це працює',
+            h2: 'Передова технологія HIFEM',
             paragraphs: [
-              'Ми використовуємо крісло з електромагнітною технологією HIFEM. Воно викликає інтенсивні скорочення м’язів тазового дна, глибші, ніж під час довільних вправ. Робити нічого не потрібно: ви сідаєте, а сеанс робить решту.',
+              'Сфокусована електромагнітна технологія високої інтенсивності (HIFEM) глибоко проникає в м’язи тазового дна та викликає глибокі скорочення, яких не досягти іншими методами. Робити нічого не потрібно: ви сідаєте, а сеанс робить решту.',
+            ],
+          },
+          {
+            h2: 'Близько 12 000 скорочень за один сеанс',
+            paragraphs: [
+              'Один 28-хвилинний сеанс може викликати приблизно 12 000 високоінтенсивних скорочень м’язів тазового дна — інтенсивніших і глибших, ніж під час довільних вправ Кегеля.',
+            ],
+          },
+          {
+            h2: 'Ремоделювання м’язів',
+            paragraphs: [
+              'Технологія активує, покращує та комплексно ремоделює м’язи тазового дна, допомагаючи повернути м’язову силу та еластичність.',
+            ],
+          },
+          {
+            h2: 'Кому це підходить?',
+            paragraphs: [
+              'Жінкам, які хочуть підтягнути м’язи тазового дна.',
+              'Жінкам, які хочуть повернути м’язовий тонус після вагітності та пологів.',
+              'Чоловікам, які хочуть дбати про м’язи тазового дна та зміцнювати їх.',
+              'Людям середнього та старшого віку, які хочуть підтримувати м’язи таза у формі.',
+              'Дорослим, які хочуть покращити своє інтимне самопочуття.',
+              'Тим, хто хоче дбати про м’язи таза з роками.',
             ],
           },
           {
             h2: 'Скільки сеансів потрібно',
             paragraphs: [
-              'Зазвичай від 6 до 12 сеансів, два-три на тиждень. На першому візиті ми запропонуємо графік саме для вас.',
+              'Зазвичай від 6 до 12 сеансів, два-три на тиждень, залежно від протоколу та професійної оцінки. На першому візиті ми запропонуємо графік саме для вас.',
             ],
           },
         ],
@@ -649,6 +726,10 @@ export const LANDINGS: Landing[] = [
           {
             q: 'Потрібно роздягатися?',
             a: 'Ні. Сеанс проходить сидячи в кріслі, в одязі.',
+          },
+          {
+            q: 'Кому не рекомендується?',
+            a: 'Не рекомендується під час вагітності, за наявності кардіостимулятора, імплантів або металевої спіралі. Ми обговоримо це з вами перед першим сеансом.',
           },
         ],
       },

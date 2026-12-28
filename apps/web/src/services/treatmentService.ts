@@ -430,7 +430,7 @@ export const MOCK_TREATMENTS: Treatment[] = [
     id: 'b7',
     name: 'Suelo Pélvico Saludable',
     category: 'bienestar',
-    description: 'Sillón con tecnología electromagnética HIFEM para tonificar y fortalecer la musculatura del suelo pélvico. Para mujeres y hombres.',
+    description: 'Sillón con tecnología electromagnética HIFEM para tonificar el suelo pélvico. Bienestar íntimo femenino y masculino, para mujeres y hombres. Sesión de unos 30 minutos.',
     duration_min: 30,
     price_eur: 45,
     is_active: true,
@@ -468,6 +468,10 @@ const MOCK_VARIANTS: Record<string, Array<{ name: string; duration_min: number; 
   cap1: [{ name: 'Bono intensivo · 8 sesiones', duration_min: 90, price_eur: 750 }, { name: 'Bono completo · 12 sesiones', duration_min: 90, price_eur: 950 }],
   b1: [{ name: 'Bono 3 sesiones', duration_min: 90, price_eur: 250 }, { name: 'Bono 5 sesiones', duration_min: 90, price_eur: 350 }],
   b6: [{ name: 'Tarjeta regalo · 1 hora', duration_min: 60, price_eur: 80 }, { name: 'Tarjeta regalo · 1 hora 30 min', duration_min: 90, price_eur: 100 }],
+  b7: [
+    { name: 'Sesión individual', duration_min: 30, price_eur: 45 }, { name: 'Primera sesión promocional', duration_min: 30, price_eur: 35 },
+    { name: 'Bono 5 sesiones', duration_min: 30, price_eur: 199 }, { name: 'Bono 10 sesiones', duration_min: 30, price_eur: 359 },
+  ],
   l1: [
     { name: 'Zona mini mujer', duration_min: 30, price_eur: 20 }, { name: 'Zona pequeña mujer', duration_min: 30, price_eur: 40 },
     { name: 'Zona mediana mujer', duration_min: 30, price_eur: 60 }, { name: 'Zona grande mujer', duration_min: 30, price_eur: 80 },

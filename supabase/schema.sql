@@ -490,7 +490,7 @@ insert into treatments (id, name, category, description, duration_min, price_eur
   ('b4', 'Momento de Bienestar para Dos', 'bienestar', 'Experiencia de relajación compartida, ideal para regalar o disfrutar en pareja.', 45, 99, true, null),
   ('b5', 'Ritual de Relax para Dos', 'bienestar', 'Ritual de bienestar extendido para dos personas con masaje y tratamiento facial.', 105, 199, true, null),
   ('b6', 'Tarjeta de Regalo', 'bienestar', 'Regala una experiencia única en Estudio AestheticA a quien más quieras.', 60, 60, true, null),
-  ('b7', 'Suelo Pélvico Saludable', 'bienestar', 'Sillón con tecnología electromagnética HIFEM para tonificar y fortalecer la musculatura del suelo pélvico. Para mujeres y hombres.', 30, 45, true, null)
+  ('b7', 'Suelo Pélvico Saludable', 'bienestar', 'Sillón con tecnología electromagnética HIFEM para tonificar el suelo pélvico. Bienestar íntimo femenino y masculino, para mujeres y hombres. Sesión de unos 30 minutos.', 30, 45, true, null)
 on conflict (id) do nothing;
 
 -- ── Seed: servicios de PdfFormFiller (inactivos, solo para facturar) ──────
@@ -561,6 +561,7 @@ insert into treatment_variants (treatment_id,name,duration_min,price_eur) values
  ('cap1','Bono intensivo · 8 sesiones',90,750),('cap1','Bono completo · 12 sesiones',90,950),
  ('b1','Bono 3 sesiones',90,250),('b1','Bono 5 sesiones',90,350),
  ('b6','Tarjeta regalo · 1 hora',60,80),('b6','Tarjeta regalo · 1 hora 30 min',90,100),
+ ('b7','Sesión individual',30,45),('b7','Primera sesión promocional',30,35),('b7','Bono 5 sesiones',30,199),('b7','Bono 10 sesiones',30,359),
  ('l1','Zona mini mujer',30,20),('l1','Zona pequeña mujer',30,40),('l1','Zona mediana mujer',30,60),
  ('l1','Zona grande mujer',30,80),('l1','Cuerpo completo mujer',90,140),('l1','Zona mini hombre',30,30),
  ('l1','Zona pequeña hombre',30,60),('l1','Zona mediana hombre',30,90),('l1','Zona grande hombre',30,120),
