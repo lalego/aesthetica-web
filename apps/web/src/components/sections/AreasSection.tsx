@@ -69,13 +69,13 @@ const AREAS: Area[] = [
   },
   {
     landing: 'salud-mujer-hombre',
+    title: { es: 'i-Pelvia FMS para mujeres y hombres', en: 'i-Pelvia FMS for women and men', uk: 'i-Pelvia FMS для жінок і чоловіків' },
     img: 'salud',
     imgAlt: { es: 'Hombre y mujer sonriéndose al aire libre bajo un cielo azul', en: 'Man and woman smiling at each other outdoors under a blue sky', uk: 'Чоловік і жінка усміхаються одне одному на відкритому повітрі під синім небом' },
-    text: { es: 'Tonifica la musculatura del suelo pélvico.', en: 'Tone your pelvic floor muscles.', uk: 'Тонус м’язів тазового дна.' },
+    text: { es: 'Activa, mejora y remodela de forma integral el conjunto de músculos del suelo pélvico.', en: 'Activates, improves and remodels the pelvic floor muscles as a whole.', uk: 'Активує, покращує та комплексно ремоделює м’язи тазового дна.' },
     items: [
       { label: { es: 'Suelo pélvico saludable', en: 'Healthy pelvic floor', uk: 'Здорове тазове дно' } },
-      { label: { es: 'Para mujeres y hombres', en: 'For women and men', uk: 'Для жінок і чоловіків' } },
-      { label: { es: 'Sesión de 30 minutos', en: '30-minute session', uk: 'Сеанс 30 хвилин' } },
+      { label: { es: '28 minutos generan alrededor de 12.000 contracciones musculares', en: '28 minutes generate around 12,000 muscle contractions', uk: '28 хвилин — близько 12 000 м’язових скорочень' } },
     ],
   },
   {
