@@ -38,7 +38,7 @@ export const LANDINGS: Landing[] = [
     label: { es: 'Faciales', en: 'Facials', uk: 'Обличчя' },
     kind: 'category',
     slug: { es: 'faciales', en: 'facials' },
-    match: { categories: ['facial'], excludeIds: ['f11'] },
+    match: { categories: ['facial'], excludeIds: ['f11', 'nd6', 'nd7'] },
     copy: {
       es: {
         title: 'Tratamientos Faciales en Valencia (Ruzafa) | AestheticA',
@@ -1081,7 +1081,7 @@ export const LANDINGS: Landing[] = [
     kind: 'treatment',
     parent: 'faciales',
     slug: { es: 'laser-nd-yag', en: 'nd-yag-laser' },
-    match: { ids: ['f7', 'nd1', 'nd2', 'nd3', 'nd4', 'nd5'] },
+    match: { ids: ['f7', 'nd1', 'nd2', 'nd3', 'nd4', 'nd5', 'nd6', 'nd7'] },
     copy: {
       es: {
         title: 'Láser ND:YAG en Valencia (Ruzafa) | AestheticA',

@@ -491,11 +491,13 @@ insert into treatments (id, name, category, description, duration_min, price_eur
   ('b5', 'Ritual de Relax para Dos', 'bienestar', 'Ritual de bienestar extendido para dos personas con masaje y tratamiento facial.', 105, 199, true, null),
   ('b6', 'Tarjeta de Regalo', 'bienestar', 'Regala una experiencia única en Estudio AestheticA a quien más quieras.', 60, 60, true, null),
   ('b7', 'Fortalecimiento del Suelo Pélvico', 'bienestar', 'Sillón con tecnología electromagnética HIFEM para tonificar el suelo pélvico. Bienestar íntimo femenino y masculino, para mujeres y hombres. Sesión de unos 30 minutos.', 30, 45, true, null),
-  ('nd1', 'Eliminación de tatuajes', 'corporal', 'Láser ND:YAG para aclarar tatuajes oscuros, negros y azules. Los colores más claros suelen combinarse con otras longitudes de onda. Precio según el tamaño; valoración previa. Sesión de entre 30 y 60 minutos según el tamaño.', 30, 60, true, null),
-  ('nd2', 'Manchas azuladas de la piel (nevus de Ota)', 'corporal', 'Láser ND:YAG, de penetración profunda, para aclarar manchas azuladas o grisáceas de la piel. Valoración previa. Sesión de unos 40 minutos.', 40, 120, true, null),
-  ('nd3', 'Pecas', 'corporal', 'Láser ND:YAG para aclarar las pecas y unificar el tono de la piel. Sesión de unos 40 minutos.', 40, 120, true, null),
-  ('nd4', 'Manchas de nacimiento', 'corporal', 'Láser ND:YAG para aclarar manchas de nacimiento pigmentadas, tras una valoración previa de la zona. Sesión de unos 40 minutos.', 40, 120, true, null),
-  ('nd5', 'Uñas con hongos (onicomicosis)', 'corporal', 'Láser ND:YAG dirigido a la uña afectada, sin dañar la piel de alrededor, para mejorar su aspecto. Valoración previa. Sesión de unos 40 minutos.', 40, 90, true, null)
+  ('nd1', 'Eliminación de tatuajes', 'corporal', 'Láser ND:YAG para aclarar tatuajes oscuros, negros y azules. Los colores más claros suelen combinarse con otras longitudes de onda. Precio según el tamaño; valoración previa. Sesión de entre 30 y 60 minutos según el tamaño.', 30, 40, true, null),
+  ('nd2', 'Manchas azuladas de la piel (nevus de Ota)', 'corporal', 'Láser ND:YAG, de penetración profunda, para aclarar manchas azuladas o grisáceas de la piel. Valoración previa. Sesión de unos 40 minutos.', 40, 90, true, null),
+  ('nd3', 'Pecas en el cuerpo', 'corporal', 'Láser ND:YAG para aclarar las pecas y unificar el tono de la piel. Sesión de unos 40 minutos.', 40, 60, true, null),
+  ('nd4', 'Manchas de nacimiento en el cuerpo', 'corporal', 'Láser ND:YAG para aclarar manchas de nacimiento pigmentadas, tras una valoración previa de la zona. Sesión de unos 40 minutos.', 40, 80, true, null),
+  ('nd5', 'Uñas con hongos (onicomicosis)', 'corporal', 'Láser ND:YAG dirigido a la uña afectada, sin dañar la piel de alrededor, para mejorar su aspecto. Valoración previa. Sesión de unos 40 minutos.', 40, 80, true, null),
+  ('nd6', 'Pecas en la cara', 'facial', 'Láser ND:YAG para aclarar las pecas de la cara y unificar el tono de la piel. Sesión de unos 40 minutos.', 40, 60, true, null),
+  ('nd7', 'Manchas de nacimiento en la cara', 'facial', 'Láser ND:YAG para aclarar manchas de nacimiento pigmentadas de la cara, tras una valoración previa de la zona. Sesión de unos 40 minutos.', 40, 80, true, null)
 on conflict (id) do nothing;
 
 -- ── Seed: servicios de PdfFormFiller (inactivos, solo para facturar) ──────
@@ -567,7 +569,8 @@ insert into treatment_variants (treatment_id,name,duration_min,price_eur) values
  ('b1','Bono 3 sesiones',90,250),('b1','Bono 5 sesiones',90,350),
  ('b6','Tarjeta regalo · 1 hora',60,80),('b6','Tarjeta regalo · 1 hora 30 min',90,100),
  ('b7','Sesión individual',30,45),('b7','Primera sesión promocional',30,35),('b7','Bono 5 sesiones',30,199),('b7','Bono 10 sesiones',30,359),
- ('nd1','Tatuaje pequeño',30,60),('nd1','Tatuaje mediano',40,90),('nd1','Tatuaje grande',60,120),('nd2','1 sesión',40,120),('nd2','Bono 3 sesiones',40,300),('nd3','1 sesión',40,120),('nd3','Bono 3 sesiones',40,300),('nd4','1 sesión',40,120),('nd4','Bono 3 sesiones',40,300),('nd5','1 sesión',40,90),('nd5','Bono 3 sesiones',40,225),('nd5','Bono 6 sesiones',40,420),
+ ('nd1','Tatuaje pequeño',30,40),('nd1','Tatuaje mediano',40,60),('nd1','Tatuaje grande',60,90),('nd2','1 sesión',40,90),('nd2','Bono 3 sesiones',40,240),('nd3','1 sesión',40,60),('nd3','Bono 3 sesiones',40,150),('nd4','1 sesión',40,80),('nd4','Bono 3 sesiones',40,210),('nd5','1 sesión',40,80),('nd5','Bono 3 sesiones',40,200),('nd5','Bono 6 sesiones',40,380),
+ ('nd6','1 sesión',40,60),('nd6','Bono 3 sesiones',40,150),('nd7','1 sesión',40,80),('nd7','Bono 3 sesiones',40,210),
  ('l1','Zona mini mujer',30,20),('l1','Zona pequeña mujer',30,40),('l1','Zona mediana mujer',30,60),
  ('l1','Zona grande mujer',30,80),('l1','Cuerpo completo mujer',90,140),('l1','Zona mini hombre',30,30),
  ('l1','Zona pequeña hombre',30,60),('l1','Zona mediana hombre',30,90),('l1','Zona grande hombre',30,120),
