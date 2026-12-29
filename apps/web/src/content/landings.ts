@@ -386,7 +386,7 @@ export const LANDINGS: Landing[] = [
     label: { es: 'Corporales', en: 'Body', uk: 'Тіло' },
     kind: 'category',
     slug: { es: 'corporales', en: 'body' },
-    match: { categories: ['corporal', 'capilar'], excludeIds: ['c3', 'c4', 'c5'] },
+    match: { categories: ['corporal', 'capilar'], excludeIds: ['c3', 'c4', 'c5', 'nd1', 'nd2', 'nd3', 'nd4', 'nd5'] },
     copy: {
       es: {
         title: 'Tratamientos Corporales en Valencia (Ruzafa) | AestheticA',
@@ -1081,7 +1081,7 @@ export const LANDINGS: Landing[] = [
     kind: 'treatment',
     parent: 'faciales',
     slug: { es: 'laser-nd-yag', en: 'nd-yag-laser' },
-    match: { ids: ['f7'] },
+    match: { ids: ['f7', 'nd1', 'nd2', 'nd3', 'nd4', 'nd5'] },
     copy: {
       es: {
         title: 'Láser ND:YAG en Valencia (Ruzafa) | AestheticA',

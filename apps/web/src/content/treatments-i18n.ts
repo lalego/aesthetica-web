@@ -47,6 +47,11 @@ const EN: Record<string, { name: string; description: string }> = {
   b5:  { name: 'Relaxation Ritual for Two', description: 'Extended wellness ritual for two people.' },
   b6:  { name: 'Gift Card', description: 'Give a unique experience at Estudio AestheticA.' },
   b7:  { name: 'Pelvic Floor Strengthening', description: 'HIFEM electromagnetic chair to tone and strengthen the pelvic floor muscles. For women and men.' },
+  nd1: { name: 'Tattoo removal', description: 'ND:YAG laser to lighten dark tattoos: black and blue. Lighter colours are often combined with other wavelengths. Price by size; initial assessment.' },
+  nd2: { name: 'Bluish skin marks (nevus of Ota)', description: 'Deep-penetration ND:YAG laser to lighten bluish or greyish skin marks. Initial assessment.' },
+  nd3: { name: 'Freckles', description: 'ND:YAG laser to lighten freckles and even out skin tone.' },
+  nd4: { name: 'Birthmarks', description: 'ND:YAG laser to lighten pigmented birthmarks, after an initial assessment of the area.' },
+  nd5: { name: 'Nails with fungus (onychomycosis)', description: 'ND:YAG laser directed at the affected nail without harming the surrounding skin, to improve its look. Initial assessment.' },
 }
 
 const UK: Record<string, { name: string; description: string }> = {
@@ -89,6 +94,11 @@ const UK: Record<string, { name: string; description: string }> = {
   b5:  { name: 'Ритуал релаксу для двох', description: 'Розширений ритуал релаксу для двох людей.' },
   b6:  { name: 'Подарунковий сертифікат', description: 'Подаруйте незабутні враження в Estudio AestheticA.' },
   b7:  { name: 'Зміцнення тазового дна', description: 'Електромагнітне крісло HIFEM для тонусу та зміцнення м’язів тазового дна. Для жінок і чоловіків.' },
+  nd1: { name: 'Видалення татуювань', description: 'Лазер ND:YAG для освітлення темних татуювань: чорних і синіх. Світліші кольори часто поєднують з іншими довжинами хвиль. Ціна залежить від розміру; попередня оцінка.' },
+  nd2: { name: 'Синюваті плями на шкірі (невус Ота)', description: 'Лазер ND:YAG глибокого проникнення для освітлення синюватих або сіруватих плям на шкірі. Попередня оцінка.' },
+  nd3: { name: 'Веснянки', description: 'Лазер ND:YAG для освітлення веснянок і вирівнювання тону шкіри.' },
+  nd4: { name: 'Родимі плями', description: 'Лазер ND:YAG для освітлення пігментованих родимих плям після попередньої оцінки ділянки.' },
+  nd5: { name: 'Нігті з грибком (оніхомікоз)', description: 'Лазер ND:YAG, спрямований на уражений ніготь без шкоди для шкіри навколо, щоб покращити його вигляд. Попередня оцінка.' },
 }
 // ─────────────────────────────────────────────────────────────────
 
