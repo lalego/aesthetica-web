@@ -949,6 +949,22 @@ export const LANDINGS: Landing[] = [
               'Poros visiblemente más cerrados, menos brillo, una textura más fina y un tono más uniforme. Es ideal para pieles grasas o mixtas y antes de un evento.',
             ],
           },
+          {
+            h2: 'Láser ND:YAG: penetración profunda',
+            paragraphs: [
+              'El peeling se hace con el láser ND:YAG de 1064 nm de nuestra plataforma 3 en 1, junto al láser de diodo cuatri-onda y la luz pulsada SHR-OPT. El ND:YAG es el de mayor capacidad de penetración, y trabaja con pulsos controlados y refrigeración para cuidar tu piel durante la sesión.',
+            ],
+          },
+          {
+            h2: '¿Para qué sirve el láser ND:YAG?',
+            paragraphs: [
+              'Piel más luminosa, uniforme y de aspecto rejuvenecido.',
+              'Poros menos visibles y menos brillo, en pieles grasas o mixtas.',
+              'Mejora del tono y de las manchas.',
+              'Se combina con otros tratamientos del estudio, como la radiofrecuencia facial o el fotorejuvenecimiento SHR-OPT.',
+              'En depilación láser, es el que llega a los folículos más profundos, y por eso es muy útil en el vello masculino.',
+            ],
+          },
         ],
         faqs: [
           {
@@ -981,6 +997,22 @@ export const LANDINGS: Landing[] = [
               'Visibly refined pores, less shine, smoother texture and a more even tone. Ideal for oily or combination skin and before an event.',
             ],
           },
+          {
+            h2: 'ND:YAG laser: deep penetration',
+            paragraphs: [
+              'The peel uses the 1064 nm ND:YAG laser of our 3-in-1 platform, alongside the four-wavelength diode laser and SHR-OPT pulsed light. The ND:YAG has the greatest penetration depth, and works with controlled pulses and cooling to look after your skin during the session.',
+            ],
+          },
+          {
+            h2: 'What is the ND:YAG laser for?',
+            paragraphs: [
+              'Brighter, more even and younger-looking skin.',
+              'Less visible pores and less shine, on oily or combination skin.',
+              'Improved tone and spots.',
+              'It combines with other treatments at the studio, such as facial radiofrequency or SHR-OPT photorejuvenation.',
+              'In laser hair removal, it reaches the deepest follicles, which makes it especially useful for men’s hair.',
+            ],
+          },
         ],
         faqs: [
           {
@@ -1011,6 +1043,22 @@ export const LANDINGS: Landing[] = [
             h2: 'Переваги',
             paragraphs: [
               'Помітно звужені пори, менше блиску, гладкіша текстура та рівніший тон. Ідеально для жирної чи комбінованої шкіри та перед важливою подією.',
+            ],
+          },
+          {
+            h2: 'Лазер ND:YAG: глибоке проникнення',
+            paragraphs: [
+              'Пілінг виконується лазером ND:YAG 1064 нм нашої платформи 3 в 1 поруч із діодним лазером на чотири хвилі та імпульсним світлом SHR-OPT. ND:YAG має найбільшу глибину проникнення й працює з контрольованими імпульсами та охолодженням, щоб дбати про шкіру протягом сеансу.',
+            ],
+          },
+          {
+            h2: 'Для чого потрібен лазер ND:YAG?',
+            paragraphs: [
+              'Яскравіша, рівніша та молодша на вигляд шкіра.',
+              'Менш помітні пори й менше блиску на жирній або комбінованій шкірі.',
+              'Покращення тону та пігментних плям.',
+              'Поєднується з іншими процедурами студії, як-от RF-ліфтинг обличчя чи фотоомолодження SHR-OPT.',
+              'В епіляції це лазер, що досягає найглибших фолікулів, тому він особливо корисний для чоловічого волосся.',
             ],
           },
         ],
