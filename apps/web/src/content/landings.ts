@@ -1076,6 +1076,232 @@ export const LANDINGS: Landing[] = [
     },
   },
   {
+    key: 'laser-nd-yag',
+    label: { es: 'Láser ND:YAG', en: 'ND:YAG laser', uk: 'Лазер ND:YAG' },
+    kind: 'treatment',
+    parent: 'faciales',
+    slug: { es: 'laser-nd-yag', en: 'nd-yag-laser' },
+    match: { ids: ['f7'] },
+    copy: {
+      es: {
+        title: 'Láser ND:YAG en Valencia (Ruzafa) | AestheticA',
+        description: 'Láser ND:YAG de 1064 nm en Ruzafa, Valencia: tatuajes, pecas, manchas de la piel, uñas y peeling de carbono. Valoración personalizada.',
+        h1: 'Láser ND:YAG en Valencia',
+        intro: [
+          'El ND:YAG es el láser de 1064 nm de nuestra plataforma 3 en 1, junto al diodo cuatri-onda y la luz pulsada SHR-OPT. Es el de mayor capacidad de penetración, y con él trabajamos la piel en profundidad, sin agujas y con refrigeración durante toda la sesión.',
+        ],
+        sections: [
+          {
+            h2: 'Hollywood Peeling',
+            paragraphs: [
+              'Peeling de carbono con láser ND:YAG, el tratamiento de las alfombras rojas. Deja la piel luminosa y uniforme, sin tiempo de recuperación.',
+              'Beneficios: poros visiblemente más cerrados, menos brillo, textura más fina y tono más uniforme. Tienes su precio y su duración en la lista de arriba.',
+            ],
+          },
+          {
+            h2: 'Eliminación de tatuajes',
+            paragraphs: [
+              'El ND:YAG es eficaz en tatuajes oscuros: negros y azules. Para colores más claros se suele combinar con otras longitudes de onda.',
+              'Beneficios: el tatuaje se va aclarando sesión a sesión. Valoramos antes el tamaño, el color y el tipo de tinta.',
+            ],
+          },
+          {
+            h2: 'Manchas azuladas de la piel (nevus de Ota)',
+            paragraphs: [
+              'El láser ND:YAG, por su penetración profunda, se usa para aclarar las manchas azuladas o grisáceas que se ven en la piel, como el nevus de Ota.',
+              'Beneficios: un tono más uniforme y una piel con menos contraste. Antes de empezar valoramos cada caso.',
+            ],
+          },
+          {
+            h2: 'Pecas',
+            paragraphs: [
+              'El láser actúa sobre el pigmento de las pecas y las aclara sin agujas.',
+              'Beneficios: una piel más uniforme y luminosa, con un tratamiento rápido y sin tiempo de recuperación.',
+            ],
+          },
+          {
+            h2: 'Manchas de nacimiento',
+            paragraphs: [
+              'Tratamiento para aclarar manchas de nacimiento pigmentadas, tras una valoración previa de la zona.',
+              'Beneficios: una piel con el tono más uniforme y menos marcado. El número de sesiones depende de cada mancha.',
+            ],
+          },
+          {
+            h2: 'Uñas con hongos (onicomicosis)',
+            paragraphs: [
+              'El calor del láser se dirige a la uña afectada sin dañar la piel de alrededor.',
+              'Beneficios: una uña con mejor aspecto, con sesiones cortas y sin tiempo de recuperación. Valoramos antes cada caso.',
+            ],
+          },
+          {
+            h2: 'Precios y reserva',
+            paragraphs: [
+              'El precio del Hollywood Peeling está en la lista de arriba. Para el resto de usos del láser ND:YAG hacemos primero una valoración, y te damos el precio y el número de sesiones según tu caso. Escríbenos o reserva tu cita desde esta página.',
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: '¿Qué es el láser ND:YAG?',
+            a: 'Es un láser de 1064 nm con mucha capacidad de penetración. Forma parte de nuestra plataforma 3 en 1, junto al diodo cuatri-onda y la luz pulsada SHR-OPT.',
+          },
+          {
+            q: '¿Cuántas sesiones hacen falta?',
+            a: 'Depende de lo que quieras tratar. Tras una valoración de tu piel te decimos cuántas sesiones recomendamos.',
+          },
+          {
+            q: '¿Tiene tiempo de recuperación?',
+            a: 'En la mayoría de usos no. Puedes seguir con tu día al salir, con protección solar alta.',
+          },
+        ],
+      },
+      en: {
+        title: 'ND:YAG Laser in Valencia (Ruzafa) | AestheticA',
+        description: '1064 nm ND:YAG laser in Ruzafa, Valencia: tattoos, freckles, skin marks, nails and carbon peel. Personalised assessment.',
+        h1: 'ND:YAG laser in Valencia',
+        intro: [
+          'The ND:YAG is the 1064 nm laser of our 3-in-1 platform, alongside the four-wavelength diode and SHR-OPT pulsed light. It has the greatest penetration depth, so we can work the skin in depth, with no needles and with cooling throughout the session.',
+        ],
+        sections: [
+          {
+            h2: 'Hollywood Peel',
+            paragraphs: [
+              'Carbon peel with the ND:YAG laser, the red-carpet treatment. It leaves skin bright and even, with no downtime.',
+              'Benefits: visibly tighter pores, less shine, finer texture and a more even tone. Its price and duration are in the list above.',
+            ],
+          },
+          {
+            h2: 'Tattoo removal',
+            paragraphs: [
+              'The ND:YAG is effective on dark tattoos: black and blue. For lighter colours it is often combined with other wavelengths.',
+              'Benefits: the tattoo fades session after session. We first assess its size, colour and type of ink.',
+            ],
+          },
+          {
+            h2: 'Bluish skin marks (nevus of Ota)',
+            paragraphs: [
+              'Thanks to its deep penetration, the ND:YAG laser is used to lighten bluish or greyish marks on the skin, such as nevus of Ota.',
+              'Benefits: a more even tone and less contrast on the skin. We assess each case first.',
+            ],
+          },
+          {
+            h2: 'Freckles',
+            paragraphs: [
+              'The laser works on the pigment in freckles and lightens them without needles.',
+              'Benefits: more even, brighter skin, with a quick treatment and no downtime.',
+            ],
+          },
+          {
+            h2: 'Birthmarks',
+            paragraphs: [
+              'Treatment to lighten pigmented birthmarks, after an initial assessment of the area.',
+              'Benefits: a more even, less marked skin tone. The number of sessions depends on each mark.',
+            ],
+          },
+          {
+            h2: 'Nails with fungus (onychomycosis)',
+            paragraphs: [
+              'The heat of the laser is directed at the affected nail without harming the surrounding skin.',
+              'Benefits: a nail with a better look, with short sessions and no downtime. We assess each case first.',
+            ],
+          },
+          {
+            h2: 'Prices and booking',
+            paragraphs: [
+              'The price of the Hollywood Peel is in the list above. For the other uses of the ND:YAG laser we first carry out an assessment and then give you the price and number of sessions for your case. Write to us or book your appointment from this page.',
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: 'What is the ND:YAG laser?',
+            a: 'It is a 1064 nm laser with great penetration depth. It is part of our 3-in-1 platform, alongside the four-wavelength diode and SHR-OPT pulsed light.',
+          },
+          {
+            q: 'How many sessions are needed?',
+            a: 'It depends on what you want to treat. After assessing your skin we tell you how many sessions we recommend.',
+          },
+          {
+            q: 'Is there any downtime?',
+            a: 'For most uses, no. You can carry on with your day afterwards, with high-factor sunscreen.',
+          },
+        ],
+      },
+      uk: {
+        title: 'Лазер ND:YAG у Валенсії (Руссафа) | AestheticA',
+        description: 'Лазер ND:YAG 1064 нм у Руссафі, Валенсія: татуювання, веснянки, плями на шкірі, нігті та карбоновий пілінг. Індивідуальна оцінка.',
+        h1: 'Лазер ND:YAG у Валенсії',
+        intro: [
+          'ND:YAG — це лазер 1064 нм нашої платформи 3 в 1 поруч із діодом на чотири хвилі та імпульсним світлом SHR-OPT. Він має найбільшу глибину проникнення, тож ми працюємо зі шкірою вглиб, без голок і з охолодженням протягом усього сеансу.',
+        ],
+        sections: [
+          {
+            h2: 'Голлівудський пілінг',
+            paragraphs: [
+              'Карбоновий пілінг лазером ND:YAG — процедура червоних доріжок. Шкіра стає сяйливою та рівною, без періоду відновлення.',
+              'Переваги: помітно вужчі пори, менше блиску, тонша текстура та рівніший тон. Ціну й тривалість дивіться у списку вище.',
+            ],
+          },
+          {
+            h2: 'Видалення татуювань',
+            paragraphs: [
+              'ND:YAG ефективний на темних татуюваннях: чорних і синіх. Для світліших кольорів його часто поєднують з іншими довжинами хвиль.',
+              'Переваги: татуювання світлішає від сеансу до сеансу. Спершу ми оцінюємо розмір, колір і тип фарби.',
+            ],
+          },
+          {
+            h2: 'Синюваті плями на шкірі (невус Ота)',
+            paragraphs: [
+              'Завдяки глибокому проникненню лазер ND:YAG використовують, щоб освітлити синюваті або сіруваті плями на шкірі, як-от невус Ота.',
+              'Переваги: рівніший тон і менший контраст на шкірі. Спершу ми оцінюємо кожен випадок.',
+            ],
+          },
+          {
+            h2: 'Веснянки',
+            paragraphs: [
+              'Лазер діє на пігмент веснянок і освітлює їх без голок.',
+              'Переваги: рівніша та яскравіша шкіра, швидка процедура без періоду відновлення.',
+            ],
+          },
+          {
+            h2: 'Родимі плями',
+            paragraphs: [
+              'Процедура для освітлення пігментованих родимих плям після попередньої оцінки ділянки.',
+              'Переваги: рівніший і менш помітний тон шкіри. Кількість сеансів залежить від кожної плями.',
+            ],
+          },
+          {
+            h2: 'Нігті з грибком (оніхомікоз)',
+            paragraphs: [
+              'Тепло лазера спрямоване на уражений ніготь і не шкодить шкірі навколо.',
+              'Переваги: ніготь із кращим виглядом, короткі сеанси без періоду відновлення. Спершу ми оцінюємо кожен випадок.',
+            ],
+          },
+          {
+            h2: 'Ціни та запис',
+            paragraphs: [
+              'Ціна голлівудського пілінгу — у списку вище. Для інших застосувань лазера ND:YAG ми спершу проводимо оцінку, а потім називаємо ціну та кількість сеансів для вашого випадку. Напишіть нам або запишіться на цій сторінці.',
+            ],
+          },
+        ],
+        faqs: [
+          {
+            q: 'Що таке лазер ND:YAG?',
+            a: 'Це лазер 1064 нм із великою глибиною проникнення. Він входить до нашої платформи 3 в 1 разом із діодом на чотири хвилі та імпульсним світлом SHR-OPT.',
+          },
+          {
+            q: 'Скільки сеансів потрібно?',
+            a: 'Це залежить від того, що ви хочете опрацювати. Після оцінки шкіри ми скажемо, скільки сеансів рекомендуємо.',
+          },
+          {
+            q: 'Чи є період відновлення?',
+            a: 'У більшості випадків ні. Після процедури можна продовжувати свій день із сонцезахисним кремом із високим SPF.',
+          },
+        ],
+      },
+    },
+  },
+  {
     key: 'fotorejuvenecimiento',
     label: { es: 'Fotorejuvenecimiento SHR-OPT', en: 'SHR-OPT photorejuvenation', uk: 'Фотоомолодження SHR-OPT' },
     kind: 'treatment',
