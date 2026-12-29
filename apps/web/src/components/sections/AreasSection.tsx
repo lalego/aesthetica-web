@@ -30,7 +30,7 @@ const AREAS: Area[] = [
     items: [
       { label: { es: 'Hydroface Plus', en: 'Hydroface Plus', uk: 'Hydroface Plus' }, landing: 'hydroface-plus' },
       { label: { es: 'Hollywood Peeling', en: 'Hollywood Peel', uk: 'Голлівудський пілінг' }, landing: 'hollywood-peeling' },
-      { label: { es: 'Fotorejuvenecimiento', en: 'Photorejuvenation', uk: 'Фотоомолодження' }, landing: 'fotorejuvenecimiento' },
+      { label: { es: 'Fotorejuvenecimiento SHR-OPT', en: 'SHR-OPT photorejuvenation', uk: 'Фотоомолодження SHR-OPT' }, landing: 'fotorejuvenecimiento' },
       { label: { es: 'Radiofrecuencia facial', en: 'Facial radiofrequency', uk: 'RF-ліфтинг обличчя' }, landing: 'radiofrecuencia-facial' },
     ],
   },

@@ -1029,24 +1029,46 @@ export const LANDINGS: Landing[] = [
   },
   {
     key: 'fotorejuvenecimiento',
-    label: { es: 'Fotorejuvenecimiento', en: 'Photorejuvenation', uk: 'Фотоомолодження' },
+    label: { es: 'Fotorejuvenecimiento SHR-OPT', en: 'SHR-OPT photorejuvenation', uk: 'Фотоомолодження SHR-OPT' },
     kind: 'treatment',
     parent: 'faciales',
     slug: { es: 'fotorejuvenecimiento', en: 'photorejuvenation' },
     match: { ids: ['f6'] },
     copy: {
       es: {
-        title: 'Fotorejuvenecimiento con Luz Pulsada en Valencia | AestheticA',
-        description: 'Fotorejuvenecimiento LPL en Ruzafa, Valencia, para manchas solares, rojeces y tono irregular. Valoración personalizada de tu piel.',
-        h1: 'Fotorejuvenecimiento facial en Valencia',
+        title: 'Fotorejuvenecimiento SHR-OPT en Valencia (Ruzafa) | AestheticA',
+        description: 'Fotorejuvenecimiento facial SHR-OPT en Ruzafa, Valencia: para todos los fototipos, sesiones rápidas de 15 minutos, sin agujas. Manchas, arrugas y firmeza.',
+        h1: 'Fotorejuvenecimiento facial SHR-OPT en Valencia',
         intro: [
-          'El fotorejuvenecimiento con luz pulsada (LPL) mejora las manchas solares, las rojeces y el tono irregular de la piel, y le devuelve luminosidad sin agujas y sin tiempo de recuperación.',
+          'Un tratamiento rápido y efectivo: unos 15 minutos por sesión, para todos los fototipos de piel, sin agujas y sin tiempo de recuperación. Lo hacemos con la tecnología SHR-OPT de nuestra plataforma multifunción.',
         ],
         sections: [
           {
-            h2: '¿Cómo actúa la luz pulsada?',
+            h2: '¿Cómo funciona la luz pulsada SHR-OPT?',
             paragraphs: [
-              'La luz pulsada emite destellos de luz que actúan sobre el pigmento de las manchas y sobre las pequeñas rojeces. A la vez, el calor estimula la renovación de la piel.',
+              'La luz pulsada emite destellos que actúan sobre el pigmento de las manchas y sobre las pequeñas rojeces. A la vez, el calor estimula la renovación de la piel y la producción de colágeno.',
+              'SHR-OPT es la luz pulsada de nuestra plataforma 3 en 1, junto al láser de diodo cuatri-onda y el ND:YAG. Trabaja con barrido en movimiento y con refrigeración, para que la sesión sea cómoda.',
+            ],
+          },
+          {
+            h2: '¿Para qué sirve?',
+            paragraphs: [
+              'Rejuvenecimiento facial, de cuello, escote y manos.',
+              'Manchas y tono irregular.',
+              'Arrugas y líneas finas.',
+              'Efecto reafirmante y lifting sin cirugía, también en zonas del cuerpo como brazos, piernas, abdomen y glúteos.',
+              'Estimulación de colágeno.',
+              'Rojeces y pieles con imperfecciones.',
+            ],
+          },
+          {
+            h2: 'Beneficios',
+            paragraphs: [
+              'Rápido y efectivo: unos 15 minutos de tratamiento.',
+              'Para todos los fototipos de piel, ajustando la intensidad a la tuya tras una valoración previa.',
+              'Sin agujas y sin tiempo de recuperación: sales y sigues con tu día.',
+              'Una piel más luminosa, uniforme y firme, sesión a sesión.',
+              'Se combina con otros tratamientos del estudio, como la radiofrecuencia facial o el Hollywood Peeling.',
             ],
           },
           {
@@ -1058,8 +1080,16 @@ export const LANDINGS: Landing[] = [
         ],
         faqs: [
           {
+            q: '¿Cuánto dura una sesión?',
+            a: 'Unos 15 minutos de tratamiento. Es rápido, y puedes reservarlo en un hueco corto.',
+          },
+          {
+            q: '¿Sirve para todos los tipos de piel?',
+            a: 'Sí, se puede hacer en todos los fototipos. Antes de empezar valoramos tu piel y ajustamos la intensidad a ella.',
+          },
+          {
             q: '¿Cuántas sesiones hacen falta?',
-            a: 'Normalmente entre 3 y 5 sesiones, separadas unas semanas. Lo ajustamos según el tipo de mancha y de piel.',
+            a: 'Normalmente entre 3 y 5 sesiones, separadas unas semanas. Lo ajustamos según tu piel y lo que quieras mejorar.',
           },
           {
             q: '¿Puedo hacerlo con la piel bronceada?',
@@ -1068,17 +1098,39 @@ export const LANDINGS: Landing[] = [
         ],
       },
       en: {
-        title: 'IPL Photorejuvenation in Valencia | AestheticA',
-        description: 'IPL photorejuvenation in Ruzafa, Valencia, for sun spots, redness and uneven skin tone. Personalised skin assessment.',
-        h1: 'IPL photorejuvenation in Valencia',
+        title: 'SHR-OPT Photorejuvenation in Valencia (Ruzafa) | AestheticA',
+        description: 'SHR-OPT facial photorejuvenation in Ruzafa, Valencia: all skin phototypes, quick 15-minute sessions, no needles. Spots, wrinkles and firmness.',
+        h1: 'SHR-OPT facial photorejuvenation in Valencia',
         intro: [
-          'Photorejuvenation with intense pulsed light (IPL) improves sun spots, redness and uneven tone, bringing back radiance without needles or downtime.',
+          'A quick and effective treatment: about 15 minutes per session, for all skin phototypes, with no needles and no downtime. We use the SHR-OPT technology of our multifunction platform.',
         ],
         sections: [
           {
-            h2: 'How does IPL work?',
+            h2: 'How does SHR-OPT pulsed light work?',
             paragraphs: [
-              'IPL emits flashes of light that target the pigment in sun spots and small areas of redness, while the heat stimulates skin renewal.',
+              'Pulsed light emits flashes that target the pigment in spots and small areas of redness. At the same time, the heat stimulates skin renewal and collagen production.',
+              'SHR-OPT is the pulsed light of our 3-in-1 platform, alongside the four-wavelength diode laser and the ND:YAG. It works with a moving scan and cooling, so the session is comfortable.',
+            ],
+          },
+          {
+            h2: 'What is it for?',
+            paragraphs: [
+              'Rejuvenation of the face, neck, décolleté and hands.',
+              'Spots and uneven tone.',
+              'Wrinkles and fine lines.',
+              'Firming and a lift without surgery, also on areas of the body such as arms, legs, abdomen and buttocks.',
+              'Collagen stimulation.',
+              'Redness and skin imperfections.',
+            ],
+          },
+          {
+            h2: 'Benefits',
+            paragraphs: [
+              'Quick and effective: about 15 minutes of treatment.',
+              'For all skin phototypes, adjusting the intensity to yours after an initial assessment.',
+              'No needles and no downtime: you leave and carry on with your day.',
+              'Brighter, more even and firmer skin, session after session.',
+              'It combines with other treatments at the studio, such as facial radiofrequency or the Hollywood Peel.',
             ],
           },
           {
@@ -1090,8 +1142,16 @@ export const LANDINGS: Landing[] = [
         ],
         faqs: [
           {
+            q: 'How long is a session?',
+            a: 'About 15 minutes of treatment. It is quick, so it fits into a short gap in your day.',
+          },
+          {
+            q: 'Is it suitable for every skin type?',
+            a: 'Yes, it can be done on all phototypes. Before starting we assess your skin and adjust the intensity to it.',
+          },
+          {
             q: 'How many sessions are needed?',
-            a: 'Usually between 3 and 5 sessions, a few weeks apart. We adjust this to your type of pigmentation and skin.',
+            a: 'Usually between 3 and 5 sessions, a few weeks apart. We adjust this to your skin and what you want to improve.',
           },
           {
             q: 'Can I have it with tanned skin?',
@@ -1100,17 +1160,39 @@ export const LANDINGS: Landing[] = [
         ],
       },
       uk: {
-        title: 'IPL-фотоомолодження у Валенсії | AestheticA',
-        description: 'Фотоомолодження імпульсним світлом у Руссафі, Валенсія: пігментні плями, почервоніння та нерівний тон. Індивідуальна оцінка шкіри.',
-        h1: 'Фотоомолодження обличчя у Валенсії',
+        title: 'Фотоомолодження SHR-OPT у Валенсії (Руссафа) | AestheticA',
+        description: 'Фотоомолодження обличчя SHR-OPT у Руссафі, Валенсія: для всіх фототипів, швидкі сеанси по 15 хвилин, без голок. Плями, зморшки та пружність.',
+        h1: 'Фотоомолодження обличчя SHR-OPT у Валенсії',
         intro: [
-          'Фотоомолодження інтенсивним імпульсним світлом (IPL) зменшує пігментні плями від сонця, почервоніння та нерівний тон і повертає шкірі сяйво без голок і без періоду відновлення.',
+          'Швидка й ефективна процедура: близько 15 хвилин за сеанс, для всіх фототипів шкіри, без голок і без періоду відновлення. Працюємо з технологією SHR-OPT нашої багатофункціональної платформи.',
         ],
         sections: [
           {
-            h2: 'Як діє імпульсне світло?',
+            h2: 'Як працює імпульсне світло SHR-OPT?',
             paragraphs: [
-              'Імпульсне світло випромінює спалахи, які діють на пігмент плям і дрібні почервоніння, а тепло стимулює оновлення шкіри.',
+              'Імпульсне світло випромінює спалахи, які діють на пігмент плям і дрібні почервоніння. Водночас тепло стимулює оновлення шкіри та вироблення колагену.',
+              'SHR-OPT — це імпульсне світло нашої платформи 3 в 1 поруч із діодним лазером на чотири хвилі та ND:YAG. Воно працює з рухомим скануванням і охолодженням, тож сеанс комфортний.',
+            ],
+          },
+          {
+            h2: 'Для чого це потрібно?',
+            paragraphs: [
+              'Омолодження обличчя, шиї, декольте та рук.',
+              'Плями й нерівний тон.',
+              'Зморшки та тонкі лінії.',
+              'Ефект підтягування та ліфтингу без операції, також на ділянках тіла: руки, ноги, живіт і сідниці.',
+              'Стимуляція колагену.',
+              'Почервоніння та недоліки шкіри.',
+            ],
+          },
+          {
+            h2: 'Переваги',
+            paragraphs: [
+              'Швидко й ефективно: близько 15 хвилин процедури.',
+              'Для всіх фототипів шкіри: інтенсивність підбираємо під ваш після попередньої оцінки.',
+              'Без голок і без періоду відновлення: ви виходите й продовжуєте свій день.',
+              'Яскравіша, рівніша та пружніша шкіра від сеансу до сеансу.',
+              'Поєднується з іншими процедурами студії, як-от RF-ліфтинг обличчя чи голлівудський пілінг.',
             ],
           },
           {
@@ -1122,8 +1204,16 @@ export const LANDINGS: Landing[] = [
         ],
         faqs: [
           {
+            q: 'Скільки триває сеанс?',
+            a: 'Близько 15 хвилин процедури. Це швидко, тож його легко вписати в короткий проміжок часу.',
+          },
+          {
+            q: 'Чи підходить для всіх типів шкіри?',
+            a: 'Так, процедуру можна робити на всіх фототипах. Перед початком ми оцінюємо вашу шкіру та підбираємо інтенсивність.',
+          },
+          {
             q: 'Скільки сеансів потрібно?',
-            a: 'Зазвичай від 3 до 5 сеансів з інтервалом у кілька тижнів. Ми підбираємо курс залежно від типу пігментації та шкіри.',
+            a: 'Зазвичай від 3 до 5 сеансів з інтервалом у кілька тижнів. Ми підбираємо курс залежно від вашої шкіри та того, що хочете покращити.',
           },
           {
             q: 'Чи можна робити на засмаглій шкірі?',
