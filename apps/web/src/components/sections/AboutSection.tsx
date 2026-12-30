@@ -47,7 +47,7 @@ const ABOUT = {
         name: 'Alena Martseniuk',
         role: 'Fundadora · Especialista en Estética Avanzada',
         bio: 'Alena es la fundadora y alma del Estudio AestheticA. Con una profunda formación en estética avanzada y una visión centrada en resultados naturales, ha creado un espacio donde la confianza y el bienestar de cada cliente son la prioridad.',
-        avatar: '/img/alena_bio-400.webp',
+        avatar: '/img/alena_bio-v2-400.webp',
         languages: LANGUAGES,
       },
     ],
@@ -86,7 +86,7 @@ const ABOUT = {
         name: 'Alena Martseniuk',
         role: 'Founder · Advanced Aesthetics Specialist',
         bio: 'Alena is the founder and heart of Estudio AestheticA. With extensive training in advanced aesthetics and a focus on natural-looking results, she has created a space where every client’s trust and wellbeing come first.',
-        avatar: '/img/alena_bio-400.webp',
+        avatar: '/img/alena_bio-v2-400.webp',
         languages: LANGUAGES,
       },
     ],
@@ -125,7 +125,7 @@ const ABOUT = {
         name: 'Альона Марценюк',
         role: 'Засновниця · Фахівчиня з естетичної косметології',
         bio: 'Альона — засновниця й душа Estudio AestheticA. Маючи ґрунтовну підготовку в естетичній косметології та орієнтуючись на природний результат, вона створила простір, де довіра й самопочуття кожної клієнтки понад усе.',
-        avatar: '/img/alena_bio-400.webp',
+        avatar: '/img/alena_bio-v2-400.webp',
         languages: LANGUAGES,
       },
     ],
@@ -155,7 +155,7 @@ export const AboutSection = () => {
 
           <div className="aspect-[4/3] rounded-3xl overflow-hidden shadow-lg">
             <img
-              src="/img/alena_laser-900.webp"
+              src="/img/alena_laser-v2-900.webp"
               alt={c.imgAlt}
               width={900}
               height={675}
