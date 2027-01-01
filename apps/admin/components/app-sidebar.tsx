@@ -41,19 +41,19 @@ export function AppSidebar({ userEmail, onNavigate, className }: AppSidebarProps
   const pathname = usePathname()
 
   return (
-    <aside className={cn('flex h-full w-60 flex-col bg-sidebar text-sidebar-foreground', className)}>
-      <div className="flex h-16 items-center gap-3 px-4">
-        <div className="flex size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-          <Sparkles className="size-4" />
+    <aside className={cn('flex h-full w-72 flex-col bg-sidebar text-sidebar-foreground md:w-60', className)}>
+      <div className="flex h-20 items-center gap-3 px-4 md:h-16">
+        <div className="flex size-10 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground md:size-8">
+          <Sparkles className="size-5 md:size-4" />
         </div>
         <div className="flex flex-col leading-tight">
-          <span className="font-brand text-base font-semibold">AestheticA</span>
-          <span className="text-xs text-muted-foreground">Panel de gestión</span>
+          <span className="font-brand text-xl font-semibold md:text-base">AestheticA</span>
+          <span className="text-sm text-muted-foreground md:text-xs">Panel de gestión</span>
         </div>
       </div>
 
       <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-3 py-2">
-        <p className="px-2 pb-1.5 text-xs font-medium text-muted-foreground">Gestión</p>
+        <p className="px-2 pb-2 text-sm font-medium text-muted-foreground md:pb-1.5 md:text-xs">Gestión</p>
         {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
           const active = pathname.startsWith(href)
           return (
@@ -63,13 +63,13 @@ export function AppSidebar({ userEmail, onNavigate, className }: AppSidebarProps
               onClick={onNavigate}
               aria-current={active ? 'page' : undefined}
               className={cn(
-                'flex h-9 items-center gap-3 rounded-md px-2 text-sm transition-colors',
+                'flex h-12 items-center gap-4 rounded-lg px-3 text-base transition-colors md:h-9 md:gap-3 md:rounded-md md:px-2 md:text-sm',
                 active
                   ? 'bg-sidebar-accent font-medium text-sidebar-accent-foreground'
                   : 'text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
               )}
             >
-              <Icon className={cn('size-4 shrink-0', active && 'text-sidebar-primary')} />
+              <Icon className={cn('size-6 shrink-0 md:size-4', active && 'text-sidebar-primary')} />
               {label}
             </Link>
           )
@@ -82,7 +82,7 @@ export function AppSidebar({ userEmail, onNavigate, className }: AppSidebarProps
           href={CHANGELOG_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="block px-2 pt-2 text-xs text-muted-foreground hover:text-sidebar-foreground"
+          className="block px-2 pt-3 text-sm text-muted-foreground hover:text-sidebar-foreground md:pt-2 md:text-xs"
         >
           v{APP_VERSION} · Novedades
         </a>
@@ -96,15 +96,15 @@ function NavUser({ email }: { email: string }) {
 
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger className="flex w-full items-center gap-2 rounded-md p-2 text-left text-sm outline-none transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-accent">
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-xs font-medium text-sidebar-primary-foreground">
+      <DropdownMenuTrigger className="flex w-full items-center gap-3 rounded-md p-2 text-left text-base outline-none md:gap-2 md:text-sm transition-colors hover:bg-sidebar-accent focus-visible:ring-2 focus-visible:ring-sidebar-ring data-[state=open]:bg-sidebar-accent">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sm font-medium text-sidebar-primary-foreground md:size-8 md:text-xs">
           {initials}
         </span>
         <span className="flex min-w-0 flex-1 flex-col leading-tight">
           <span className="truncate font-medium">Staff</span>
-          <span className="truncate text-xs text-muted-foreground">{email}</span>
+          <span className="truncate text-sm text-muted-foreground md:text-xs">{email}</span>
         </span>
-        <ChevronsUpDown className="size-4 shrink-0 text-muted-foreground" />
+        <ChevronsUpDown className="size-5 shrink-0 text-muted-foreground md:size-4" />
       </DropdownMenuTrigger>
       <DropdownMenuContent side="top" align="start" className="w-56">
         <DropdownMenuLabel className="truncate font-normal text-muted-foreground">{email}</DropdownMenuLabel>

@@ -14,6 +14,9 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+### Correcciones
+- Panel en el móvil: el menú lateral tiene iconos (24 px) y letra más grandes, opciones más altas y un panel algo más ancho. En ordenador no cambia.
+
 ## 1.2.1 — 2027-01-01
 
 ### Correcciones
