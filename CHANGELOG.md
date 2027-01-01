@@ -14,6 +14,8 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+## 1.4.1 — 2027-01-01
+
 ### Novedades
 - Vista Semana en el calendario del móvil: se elige en el menú de la cabecera ("Ver semana"), con una columna por día de lunes a sábado que se desliza hacia los lados y el número de citas de la semana.
 
