@@ -209,10 +209,10 @@ export function WeekCalendar({
   const isMobile = useIsMobile()
   const { pxPerMin, gridStart, gridEnd } = isMobile ? MOBILE : DESKTOP
   const gridHeight = (gridEnd - gridStart) * pxPerMin
-  const headerHeight = isMobile ? 0 : HEADER_HEIGHT
 
   const [date, setDate] = useState(() => skipSunday(new Date()))
   const [view, setView] = useState<'day' | 'week' | 'month'>('week')
+  const [mobileView, setMobileView] = useState<'day' | 'week' | 'month'>('day')
   const [monthOpen, setMonthOpen] = useState(false)
   const [pickerOpen, setPickerOpen] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -253,7 +253,10 @@ export function WeekCalendar({
     return () => window.removeEventListener('touchmove', blockScroll)
   }, [])
 
-  const effectiveView = isMobile ? (view === 'month' ? 'month' : 'day') : view
+  const effectiveView = isMobile ? mobileView : view
+  // Cabecera con el día de cada columna: siempre en escritorio; en el móvil, solo en la semana.
+  const showColHeader = !isMobile || effectiveView === 'week'
+  const headerHeight = showColHeader ? HEADER_HEIGHT : 0
 
   const days = useMemo(() => {
     if (effectiveView === 'day') return [date]
@@ -621,7 +624,7 @@ export function WeekCalendar({
   const dayCount = byDate.get(toDateStr(date))?.length ?? 0
   const mobileHours = [
     date.getDay() === 0 ? 'Cerrado' : `${toHHMM(OPEN_MIN)} - ${toHHMM(closeMinFor(date))}`,
-    `${dayCount} ${dayCount === 1 ? 'cita' : 'citas'}`,
+    `${effectiveView === 'week' ? rangeCount : dayCount} ${(effectiveView === 'week' ? rangeCount : dayCount) === 1 ? 'cita' : 'citas'}`,
   ].join(' · ')
 
   const mobileMenu = (
@@ -633,18 +636,19 @@ export function WeekCalendar({
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
         <DropdownMenuItem onSelect={() => setDate(startOfDay(new Date()))}>Ir a hoy</DropdownMenuItem>
-        {view === 'month' ? (
-          <DropdownMenuItem onSelect={() => setView('day')}>Ver día</DropdownMenuItem>
-        ) : (
-          <DropdownMenuItem
-            onSelect={() => {
-              setMonthOpen(false)
-              setView('month')
-            }}
-          >
-            Ver mes
-          </DropdownMenuItem>
-        )}
+        {(['day', 'week', 'month'] as const)
+          .filter((option) => option !== effectiveView)
+          .map((option) => (
+            <DropdownMenuItem
+              key={option}
+              onSelect={() => {
+                setMonthOpen(false)
+                setMobileView(option)
+              }}
+            >
+              {option === 'day' ? 'Ver día' : option === 'week' ? 'Ver semana' : 'Ver mes'}
+            </DropdownMenuItem>
+          ))}
         <DropdownMenuItem onSelect={() => onShowList?.()}>Ver como lista</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
@@ -854,7 +858,7 @@ export function WeekCalendar({
                 type="button"
                 onClick={() => {
                   setDate(day)
-                  setView('day')
+                  setMobileView('day')
                 }}
                 aria-label={day.toLocaleDateString('es-ES', {
                   weekday: 'long',
@@ -965,8 +969,8 @@ export function WeekCalendar({
         )}
       >
         {/* Columna de horas */}
-        <div className={cn('shrink-0', isMobile ? 'w-12' : 'w-14 border-r')}>
-          {!isMobile && <div style={{ height: headerHeight }} className="border-b" />}
+        <div className={cn('shrink-0', isMobile ? 'w-12' : 'w-14', showColHeader && 'border-r')}>
+          {showColHeader && <div style={{ height: headerHeight }} className="border-b" />}
           <div className="relative" style={{ height: gridHeight }}>
             {labelMarks.map((min) => {
               const isHour = min % 60 === 0
@@ -1001,11 +1005,15 @@ export function WeekCalendar({
               key={toDateStr(day)}
               className={cn(
                 'flex-1',
-                !isMobile && 'border-r last:border-r-0',
-                !isMobile && (effectiveView === 'week' ? 'min-w-32' : 'min-w-64')
+                showColHeader && 'border-r last:border-r-0',
+                !isMobile
+                  ? effectiveView === 'week'
+                    ? 'min-w-32'
+                    : 'min-w-64'
+                  : effectiveView === 'week' && 'min-w-28'
               )}
             >
-              {!isMobile && (
+              {showColHeader && (
                 <div
                   className="flex flex-col items-center justify-center border-b"
                   style={{ height: headerHeight }}
@@ -1111,10 +1119,10 @@ export function WeekCalendar({
                       }}
                       onContextMenu={(e) => e.preventDefault()}
                       className={cn(
-                        'absolute cursor-grab touch-pan-y overflow-hidden text-left leading-tight select-none [-webkit-touch-callout:none]',
+                        'absolute cursor-grab touch-manipulation overflow-hidden text-left leading-tight select-none [-webkit-touch-callout:none]',
                         isMobile
                           ? cn(
-                              'px-3 py-1.5 text-sm text-neutral-900',
+                              effectiveView === 'week' ? 'px-1.5 py-1 text-xs text-neutral-900' : 'px-3 py-1.5 text-sm text-neutral-900',
                               (category && MOBILE_CATEGORY_STYLES[category]) || MOBILE_DEFAULT_STYLE,
                               status === 'pending' &&
                                 'outline-2 -outline-offset-2 outline-dashed outline-neutral-700/60'
@@ -1151,7 +1159,7 @@ export function WeekCalendar({
                       {isMobile ? (
                         <div className="truncate">
                           {appointment.patients?.full_name ?? '—'}
-                          {service && height >= 40 ? ` • ${service}` : ''}
+                          {service && height >= 40 && effectiveView !== 'week' ? ` • ${service}` : ''}
                         </div>
                       ) : (
                         <>
@@ -1190,7 +1198,7 @@ export function WeekCalendar({
       )}
 
       {/* Volver a hoy (móvil) */}
-      {isMobile && effectiveView === 'day' && todayStr && toDateStr(date) !== todayStr && (
+      {isMobile && effectiveView !== 'month' && todayStr && toDateStr(date) !== todayStr && (
         <button
           type="button"
           onClick={() => setDate(new Date())}
