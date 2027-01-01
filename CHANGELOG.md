@@ -14,6 +14,9 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+### Correcciones
+- Calendario: las citas cortas (30 minutos) ya muestran hora, paciente y servicio, en dos líneas compactas. En la vista Semana, con columnas estrechas, solo la hora de inicio.
+
 ## 1.4.1 — 2027-01-01
 
 ### Novedades

@@ -1096,6 +1096,10 @@ export function WeekCalendar({
                 {blocksByDay[dayIndex].map((placed) => {
                   const { appointment, startMin, endMin, lane, lanes } = placed
                   const height = (endMin - startMin) * pxPerMin - 2
+                  // Citas cortas (p. ej. 30 min): hora y paciente en una línea y el servicio debajo,
+                  // con el texto más ajustado para que quepa todo.
+                  const compact = height < (isMobile ? 60 : 50)
+                  const narrow = effectiveView === 'week' // columnas estrechas: solo la hora de inicio
                   const category = categoryByTreatment.get(appointment.treatment_id)
                   const isDragging = drag?.id === appointment.id
                   const status = appointment.status
@@ -1132,6 +1136,10 @@ export function WeekCalendar({
                               (category && CATEGORY_STYLES[category]) || DEFAULT_STYLE,
                               status === 'pending' && 'border-dashed'
                             ),
+                        compact &&
+                          (isMobile
+                            ? 'py-px text-xs leading-[14px]'
+                            : 'py-px text-[11px] leading-[13px]'),
                         status === 'cancelled' && 'opacity-50',
                         status === 'completed' && 'opacity-80',
                         selectedId === appointment.id && 'ring-2 ring-primary',
@@ -1144,27 +1152,49 @@ export function WeekCalendar({
                         width: `calc(${100 / lanes}% - ${isMobile ? 2 : 4}px)`,
                       }}
                     >
-                      <div
-                        className={cn(
-                          'flex items-center gap-1 truncate font-semibold',
-                          !isMobile && 'font-medium',
-                          status === 'cancelled' && 'line-through'
-                        )}
-                      >
-                        {status === 'completed' && (
-                          <Check className={cn('shrink-0', isMobile ? 'size-4' : 'size-3')} />
-                        )}
-                        {timeFormatter.format(startDate)} – {timeFormatter.format(endDate)}
-                      </div>
-                      {isMobile ? (
-                        <div className="truncate">
-                          {appointment.patients?.full_name ?? '—'}
-                          {service && height >= 40 && effectiveView !== 'week' ? ` • ${service}` : ''}
-                        </div>
+                      {compact ? (
+                        <>
+                          <div
+                            className={cn(
+                              'flex items-center gap-1 truncate',
+                              status === 'cancelled' && 'line-through'
+                            )}
+                          >
+                            {status === 'completed' && <Check className="size-3 shrink-0" />}
+                            <span className="shrink-0 font-semibold">
+                              {narrow
+                                ? timeFormatter.format(startDate)
+                                : `${timeFormatter.format(startDate)} – ${timeFormatter.format(endDate)}`}
+                            </span>
+                            <span className="truncate">· {appointment.patients?.full_name ?? '—'}</span>
+                          </div>
+                          {height >= 26 && <div className="truncate opacity-80">{service || '—'}</div>}
+                        </>
                       ) : (
                         <>
-                          <div className="truncate">{appointment.patients?.full_name ?? '—'}</div>
-                          {height >= 48 && <div className="truncate opacity-75">{service || '—'}</div>}
+                          <div
+                            className={cn(
+                              'flex items-center gap-1 truncate font-semibold',
+                              !isMobile && 'font-medium',
+                              status === 'cancelled' && 'line-through'
+                            )}
+                          >
+                            {status === 'completed' && (
+                              <Check className={cn('shrink-0', isMobile ? 'size-4' : 'size-3')} />
+                            )}
+                            {timeFormatter.format(startDate)} – {timeFormatter.format(endDate)}
+                          </div>
+                          {isMobile ? (
+                            <div className="truncate">
+                              {appointment.patients?.full_name ?? '—'}
+                              {service && height >= 40 && effectiveView !== 'week' ? ` • ${service}` : ''}
+                            </div>
+                          ) : (
+                            <>
+                              <div className="truncate">{appointment.patients?.full_name ?? '—'}</div>
+                              {height >= 48 && <div className="truncate opacity-75">{service || '—'}</div>}
+                            </>
+                          )}
                         </>
                       )}
                       <div
