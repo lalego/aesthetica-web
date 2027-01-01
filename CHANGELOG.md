@@ -14,6 +14,10 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+### Novedades
+- **Vista Mes en el calendario de citas**: en ordenador, una cuadrícula del mes con las citas de cada día (hora y cliente, por colores de categoría) y "+N más"; al pulsar un día se abre su jornada. En el móvil, "Ver mes" en el menú de la cabecera, con el número de citas y puntos de color por día.
+- El botón de fecha del calendario muestra el número de citas del periodo ("5 citas") en las vistas Día, Semana y Mes; en el móvil, junto al horario. Los días del móvil llevan puntos de color según sus citas.
+
 ## 1.3.1 — 2027-01-01
 
 ### Cambios

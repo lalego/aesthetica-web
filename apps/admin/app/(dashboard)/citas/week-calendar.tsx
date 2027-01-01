@@ -23,6 +23,7 @@ const OPEN_MIN = 10 * 60
 const CLOSE_MIN = 20 * 60 // Lun–Vie; Sábado cierra a las 18:00; domingo cerrado
 const SAT_CLOSE_MIN = 18 * 60
 const HEADER_HEIGHT = 48
+const MONTH_CHIPS = 4 // citas visibles por día en la vista Mes
 const LONG_PRESS_MS = 350 // en el móvil, mantener pulsada una cita para moverla
 
 // Escritorio: 10–20 h a 64 px/hora. Móvil (estilo Booksy): 9–21 h, 75 px/hora y con
@@ -51,6 +52,15 @@ const MOBILE_CATEGORY_STYLES: Record<string, string> = {
   capilar: 'bg-teal-300',
   bienestar: 'bg-lime-400',
 }
+// Puntos de color bajo cada día en el móvil.
+const DOT_STYLES: Record<string, string> = {
+  facial: 'bg-rose-500',
+  corporal: 'bg-sky-500',
+  laser: 'bg-violet-500',
+  capilar: 'bg-teal-500',
+  bienestar: 'bg-lime-500',
+}
+
 const MOBILE_DEFAULT_STYLE = 'bg-neutral-300'
 
 const HATCH_STYLE: React.CSSProperties = {
@@ -94,6 +104,7 @@ function daysBetween(a: Date, b: Date) {
 }
 
 const MONTHS_SHORT = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+const MONTHS_LONG = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
 const shortDate = (d: Date) => `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}.`
 
 const timeFormatter = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit' })
@@ -201,7 +212,7 @@ export function WeekCalendar({
   const headerHeight = isMobile ? 0 : HEADER_HEIGHT
 
   const [date, setDate] = useState(() => skipSunday(new Date()))
-  const [view, setView] = useState<'day' | 'week'>('week')
+  const [view, setView] = useState<'day' | 'week' | 'month'>('week')
   const [monthOpen, setMonthOpen] = useState(false)
   const [pickerOpen, setPickerOpen] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
@@ -242,7 +253,7 @@ export function WeekCalendar({
     return () => window.removeEventListener('touchmove', blockScroll)
   }, [])
 
-  const effectiveView = isMobile ? 'day' : view
+  const effectiveView = isMobile ? (view === 'month' ? 'month' : 'day') : view
 
   const days = useMemo(() => {
     if (effectiveView === 'day') return [date]
@@ -294,20 +305,34 @@ export function WeekCalendar({
 
   const step = (direction: 1 | -1) => {
     setDate((prev) => {
+      if (effectiveView === 'month') {
+        const lastDay = new Date(prev.getFullYear(), prev.getMonth() + direction + 1, 0).getDate()
+        return new Date(prev.getFullYear(), prev.getMonth() + direction, Math.min(prev.getDate(), lastDay))
+      }
       const next = new Date(prev)
       next.setDate(prev.getDate() + (effectiveView === 'week' ? 7 * direction : direction))
       return skipSunday(next, direction)
     })
   }
 
+  const monthPrefix = `${date.getFullYear()}-${pad(date.getMonth() + 1)}`
+  const monthCount = appointments.filter((a) => toDateStr(new Date(a.scheduled_at)).startsWith(monthPrefix)).length
   const desktopTitle =
-    effectiveView === 'day'
-      ? `${DAY_LABELS[date.getDay()]}., ${shortDate(date)}`
-      : `${shortDate(days[0])} – ${shortDate(days[days.length - 1])}`
+    effectiveView === 'month'
+      ? `${MONTHS_LONG[date.getMonth()]} ${date.getFullYear()}`
+      : effectiveView === 'day'
+        ? `${DAY_LABELS[date.getDay()]}., ${shortDate(date)}`
+        : `${shortDate(days[0])} – ${shortDate(days[days.length - 1])}`
+  // Citas del periodo que se ve (día, semana o mes), contando todas igual que en el mes.
+  const rangeKeys = new Set(days.map(toDateStr))
+  const rangeCount =
+    effectiveView === 'month'
+      ? monthCount
+      : appointments.filter((a) => rangeKeys.has(toDateStr(new Date(a.scheduled_at)))).length
   const desktopHours =
-    effectiveView === 'day' && date.getDay() === 0
+    effectiveView === 'day' && date.getDay() === 0 && rangeCount === 0
       ? 'Cerrado'
-      : `${toHHMM(OPEN_MIN)} - ${toHHMM(effectiveView === 'day' ? closeMinFor(date) : CLOSE_MIN)}`
+      : `${rangeCount} ${rangeCount === 1 ? 'cita' : 'citas'}`
 
   // ── Arrastrar (mover) y redimensionar ────────────────────────────────────
 
@@ -496,6 +521,19 @@ export function WeekCalendar({
     d.setDate(monday.getDate() + i)
     return d
   })
+  const byDate = useMemo(() => {
+    const active = overrides.base === appointments ? overrides.map : {}
+    const map = new Map<string, { appointment: AppointmentRow; start: Date }[]>()
+    for (const appointment of appointments) {
+      const start = new Date(active[appointment.id]?.scheduled_at ?? appointment.scheduled_at)
+      const key = toDateStr(start)
+      const list = map.get(key) ?? []
+      list.push({ appointment, start })
+      map.set(key, list)
+    }
+    for (const list of map.values()) list.sort((a, b) => a.start.getTime() - b.start.getTime())
+    return map
+  }, [appointments, overrides])
   const monthWeeks = useMemo(() => {
     const first = new Date(date.getFullYear(), date.getMonth(), 1)
     const last = new Date(date.getFullYear(), date.getMonth() + 1, 0)
@@ -528,6 +566,24 @@ export function WeekCalendar({
     setMonthOpen(false)
   }
 
+  // Hasta tres puntos del color de la categoría de las citas activas del día.
+  const dotsOf = (key: string) => (
+    <span className="flex h-1.5 gap-0.5" aria-hidden>
+      {(byDate.get(key) ?? [])
+        .filter((item) => item.appointment.status !== 'cancelled')
+        .slice(0, 3)
+        .map(({ appointment }) => (
+          <span
+            key={appointment.id}
+            className={cn(
+              'size-1.5 rounded-full',
+              DOT_STYLES[categoryByTreatment.get(appointment.treatment_id) ?? ''] ?? 'bg-neutral-500'
+            )}
+          />
+        ))}
+    </span>
+  )
+
   const dayCell = (day: Date, dimmed = false) => {
     const isSelected = sameDay(day, date)
     const isToday = toDateStr(day) === todayStr
@@ -542,11 +598,11 @@ export function WeekCalendar({
           month: 'long',
         })}
         aria-pressed={isSelected}
-        className="flex h-12 items-center justify-center"
+        className="flex h-14 flex-col items-center justify-center gap-0.5"
       >
         <span
           className={cn(
-            'flex size-11 items-center justify-center rounded-full text-lg',
+            'flex size-10 items-center justify-center rounded-full text-lg',
             isSelected && 'bg-foreground font-medium text-background',
             !isSelected && isToday && 'bg-rose-100 font-medium text-rose-700',
             !isSelected && !isToday && dimmed && 'text-muted-foreground/40'
@@ -554,6 +610,7 @@ export function WeekCalendar({
         >
           {day.getDate()}
         </span>
+        {dotsOf(toDateStr(day))}
       </button>
     )
   }
@@ -561,8 +618,66 @@ export function WeekCalendar({
   const mobileTitle = todayStr && toDateStr(date) === todayStr
     ? 'Hoy'
     : date.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })
-  const mobileHours =
-    date.getDay() === 0 ? 'Cerrado' : `${toHHMM(OPEN_MIN)} - ${toHHMM(closeMinFor(date))}`
+  const dayCount = byDate.get(toDateStr(date))?.length ?? 0
+  const mobileHours = [
+    date.getDay() === 0 ? 'Cerrado' : `${toHHMM(OPEN_MIN)} - ${toHHMM(closeMinFor(date))}`,
+    `${dayCount} ${dayCount === 1 ? 'cita' : 'citas'}`,
+  ].join(' · ')
+
+  const mobileMenu = (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="secondary" size="icon-lg" className="size-11" aria-label="Más opciones">
+          <MoreVertical className="size-5" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onSelect={() => setDate(startOfDay(new Date()))}>Ir a hoy</DropdownMenuItem>
+        {view === 'month' ? (
+          <DropdownMenuItem onSelect={() => setView('day')}>Ver día</DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem
+            onSelect={() => {
+              setMonthOpen(false)
+              setView('month')
+            }}
+          >
+            Ver mes
+          </DropdownMenuItem>
+        )}
+        <DropdownMenuItem onSelect={() => onShowList?.()}>Ver como lista</DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  )
+
+  const mobileMonthHeader = (
+    <div className="sticky -top-4 z-30 -mx-4 -mt-4 border-b bg-background px-4 pt-3 pb-2">
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1">
+          <Button variant="ghost" size="icon-lg" aria-label="Mes anterior" onClick={() => moveMonth(-1)}>
+            <ChevronLeft />
+          </Button>
+          <div className="flex flex-col items-center leading-tight">
+            <span className="text-xl font-semibold">
+              {MONTHS_LONG[date.getMonth()]} {date.getFullYear()}
+            </span>
+            <span className="text-sm text-foreground/80">
+              {monthCount} {monthCount === 1 ? 'cita' : 'citas'}
+            </span>
+          </div>
+          <Button variant="ghost" size="icon-lg" aria-label="Mes siguiente" onClick={() => moveMonth(1)}>
+            <ChevronRight />
+          </Button>
+        </div>
+        {mobileMenu}
+      </div>
+      <div className="mt-2 grid grid-cols-7 text-center text-xs text-muted-foreground">
+        {STRIP_LABELS.map((name) => (
+          <span key={name}>{name}</span>
+        ))}
+      </div>
+    </div>
+  )
 
   const mobileHeader = (
     <div className="sticky -top-4 z-30 -mx-4 -mt-4 border-b bg-background px-4 pt-3 pb-1">
@@ -580,17 +695,7 @@ export function WeekCalendar({
           <span className="text-sm text-foreground/80">{mobileHours}</span>
         </button>
 
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="secondary" size="icon-lg" className="size-11" aria-label="Más opciones">
-              <MoreVertical className="size-5" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onSelect={() => setDate(skipSunday(new Date()))}>Ir a hoy</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => onShowList?.()}>Ver como lista</DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
+        {mobileMenu}
       </div>
 
       {monthOpen && (
@@ -640,10 +745,150 @@ export function WeekCalendar({
     </div>
   )
 
+  // ── Vista Mes (escritorio) ───────────────────────────────────────────────
+
+  const goToDay = (day: Date) => {
+    setDate(day)
+    setView('day')
+  }
+
+  const monthCells = monthWeeks.map((week) =>
+    week.map((day) => {
+      const key = toDateStr(day)
+      return { day, key, items: byDate.get(key) ?? [] }
+    })
+  )
+
+  const monthGrid = (
+    <div className="overflow-hidden rounded-lg border bg-background">
+      <div className="grid grid-cols-7 border-b bg-muted/30 text-center text-xs font-medium text-muted-foreground">
+        {STRIP_LABELS.map((name) => (
+          <span key={name} className="py-2">
+            {name}
+          </span>
+        ))}
+      </div>
+      {monthCells.map((week) => (
+        <div key={week[0].key} className="grid grid-cols-7 border-b last:border-b-0">
+          {week.map(({ day, key, items }) => {
+            const inMonth = day.getMonth() === date.getMonth()
+            const isToday = key === todayStr
+            return (
+              <div
+                key={key}
+                role="button"
+                tabIndex={0}
+                aria-label={day.toLocaleDateString('es-ES', {
+                  weekday: 'long',
+                  day: 'numeric',
+                  month: 'long',
+                })}
+                onClick={() => goToDay(day)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') goToDay(day)
+                }}
+                className={cn(
+                  'min-h-32 cursor-pointer border-r p-1.5 last:border-r-0 hover:bg-muted/40',
+                  !inMonth && 'bg-muted/30 text-muted-foreground'
+                )}
+                style={day.getDay() === 0 ? HATCH_STYLE : undefined}
+              >
+                <div className="mb-1 flex justify-end">
+                  <span
+                    className={cn(
+                      'flex size-6 items-center justify-center rounded-full text-sm',
+                      isToday && 'bg-primary font-medium text-primary-foreground'
+                    )}
+                  >
+                    {day.getDate()}
+                  </span>
+                </div>
+                <div className="space-y-0.5">
+                  {items.slice(0, MONTH_CHIPS).map(({ appointment, start }) => {
+                    const category = categoryByTreatment.get(appointment.treatment_id)
+                    return (
+                      <button
+                        key={appointment.id}
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setSelectedId(appointment.id)
+                        }}
+                        className={cn(
+                          'block w-full truncate rounded border border-l-4 px-1 py-0.5 text-left text-xs',
+                          (category && CATEGORY_STYLES[category]) || DEFAULT_STYLE,
+                          appointment.status === 'pending' && 'border-dashed',
+                          appointment.status === 'cancelled' && 'line-through opacity-50',
+                          appointment.status === 'completed' && 'opacity-80'
+                        )}
+                      >
+                        <span className="font-medium">{timeFormatter.format(start)}</span>{' '}
+                        {appointment.patients?.full_name ?? '—'}
+                      </button>
+                    )
+                  })}
+                  {items.length > MONTH_CHIPS && (
+                    <div className="px-1 text-xs text-muted-foreground">
+                      +{items.length - MONTH_CHIPS} más
+                    </div>
+                  )}
+                </div>
+              </div>
+            )
+          })}
+        </div>
+      ))}
+    </div>
+  )
+
+  const mobileMonthGrid = (
+    <div className="-mx-4 mt-1 border-t">
+      {monthCells.map((week) => (
+        <div key={week[0].key} className="grid grid-cols-7">
+          {week.map(({ day, key, items }) => {
+            const inMonth = day.getMonth() === date.getMonth()
+            const isToday = key === todayStr
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={() => {
+                  setDate(day)
+                  setView('day')
+                }}
+                aria-label={day.toLocaleDateString('es-ES', {
+                  weekday: 'long',
+                  day: 'numeric',
+                  month: 'long',
+                })}
+                className={cn(
+                  'flex min-h-20 flex-col items-center gap-1 border-r border-b p-1 pt-2 last:border-r-0',
+                  !inMonth && 'bg-muted/30 text-muted-foreground/60'
+                )}
+                style={day.getDay() === 0 ? HATCH_STYLE : undefined}
+              >
+                <span
+                  className={cn(
+                    'flex size-8 items-center justify-center rounded-full text-base',
+                    isToday && 'bg-primary font-medium text-primary-foreground'
+                  )}
+                >
+                  {day.getDate()}
+                </span>
+                {items.length > 0 && <span className="text-xs font-semibold">{items.length}</span>}
+                {dotsOf(key)}
+              </button>
+            )
+          })}
+        </div>
+      ))}
+    </div>
+  )
+
   return (
     <div className={cn(isMobile && 'pb-28')}>
       {isMobile ? (
-        mobileHeader
+        effectiveView === 'month' ? mobileMonthHeader : mobileHeader
       ) : (
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <Button variant="outline" size="icon" onClick={() => step(-1)} aria-label="Anterior">
@@ -696,6 +941,13 @@ export function WeekCalendar({
             >
               Semana
             </Button>
+            <Button
+              variant={view === 'month' ? 'secondary' : 'ghost'}
+              size="sm"
+              onClick={() => setView('month')}
+            >
+              Mes
+            </Button>
           </div>
         </div>
       )}
@@ -703,6 +955,9 @@ export function WeekCalendar({
       {error && <p className={cn('mb-3 text-sm text-destructive', isMobile && 'mt-3')}>{error}</p>}
       {isMobile && isSaving && <p className="mt-2 text-xs text-muted-foreground">Guardando…</p>}
 
+      {effectiveView === 'month' ? (
+        isMobile ? mobileMonthGrid : monthGrid
+      ) : (
       <div
         className={cn(
           'flex overflow-x-auto bg-background',
@@ -928,13 +1183,14 @@ export function WeekCalendar({
           )
         })}
       </div>
+      )}
 
       {appointments.length === 0 && (
         <p className="mt-4 text-muted-foreground">Todavía no hay citas.</p>
       )}
 
       {/* Volver a hoy (móvil) */}
-      {isMobile && todayStr && toDateStr(date) !== todayStr && (
+      {isMobile && effectiveView === 'day' && todayStr && toDateStr(date) !== todayStr && (
         <button
           type="button"
           onClick={() => setDate(new Date())}
