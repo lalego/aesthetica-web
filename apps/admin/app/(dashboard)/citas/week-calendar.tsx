@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import type { AppointmentRow } from './appointments-table'
+import type { AppointmentDraft } from './new-appointment-dialog'
 import { RescheduleDialog } from './reschedule-dialog'
 
 const ROW_HEIGHT = 32 // px por franja de 30 min
@@ -38,7 +39,15 @@ function daysBetween(a: Date, b: Date) {
 
 const timeFormatter = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit' })
 
-export function WeekCalendar({ appointments }: { appointments: AppointmentRow[] }) {
+const pad = (n: number) => String(n).padStart(2, '0')
+
+interface WeekCalendarProps {
+  appointments: AppointmentRow[]
+  /** Se llama al pulsar un hueco libre: abre el panel de nueva cita con esa fecha y hora. */
+  onSlotClick?: (draft: AppointmentDraft) => void
+}
+
+export function WeekCalendar({ appointments, onSlotClick }: WeekCalendarProps) {
   const [weekStart, setWeekStart] = useState(() => startOfWeek(new Date()))
   const [selected, setSelected] = useState<AppointmentRow | null>(null)
 
@@ -132,13 +141,30 @@ export function WeekCalendar({ appointments }: { appointments: AppointmentRow[] 
                 {DAY_LABELS[dayIndex]} {day.getDate()}
               </div>
               <div className="relative" style={{ height: ROWS * ROW_HEIGHT }}>
-                {Array.from({ length: ROWS }, (_, i) => (
-                  <div
-                    key={i}
-                    className={i >= closedFromRow ? 'border-b bg-muted/50' : 'border-b'}
-                    style={{ height: ROW_HEIGHT }}
-                  />
-                ))}
+                {Array.from({ length: ROWS }, (_, i) => {
+                  if (i >= closedFromRow) {
+                    return (
+                      <div key={i} className="border-b bg-muted/50" style={{ height: ROW_HEIGHT }} />
+                    )
+                  }
+                  const minutes = OPEN_HOUR * 60 + i * 30
+                  const label = `${pad(Math.floor(minutes / 60))}:${pad(minutes % 60)}`
+                  return (
+                    <button
+                      key={i}
+                      type="button"
+                      aria-label={`Nueva cita el ${DAY_LABELS[dayIndex]} ${day.getDate()} a las ${label}`}
+                      className="block w-full border-b transition-colors hover:bg-primary/10 focus-visible:bg-primary/10 focus-visible:outline-none"
+                      style={{ height: ROW_HEIGHT }}
+                      onClick={() =>
+                        onSlotClick?.({
+                          date: `${day.getFullYear()}-${pad(day.getMonth() + 1)}-${pad(day.getDate())}`,
+                          time: label,
+                        })
+                      }
+                    />
+                  )
+                })}
 
                 {blocksByDay[dayIndex].map(({ appointment, top, height }) => (
                   <button

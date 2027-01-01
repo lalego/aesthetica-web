@@ -1,5 +1,5 @@
 import { supabaseAdmin } from '@/lib/supabase-admin'
-import type { BillingTreatment } from '@/lib/invoices'
+import type { BookableTreatment } from './new-appointment-dialog'
 import type { AppointmentRow } from './appointments-table'
 import { CitasView } from './citas-view'
 
@@ -28,16 +28,23 @@ export default async function CitasPage() {
     }
   }
 
-  const [appointments, treatments] = await Promise.all([
+  const [appointments, treatments, patients, variants] = await Promise.all([
     loadAppointments(),
     supabaseAdmin
       .from('treatments')
-      .select('id, name, category, price_eur, is_active')
+      .select('id, name, category, price_eur, is_active, duration_min')
       .order('category')
       .order('name'),
+    supabaseAdmin.from('patients').select('id, full_name, phone').order('full_name'),
+    // Si la migración de variantes aún no está aplicada, la tabla no existe: sin variantes.
+    supabaseAdmin
+      .from('treatment_variants')
+      .select('id, treatment_id, name, duration_min, price_eur')
+      .eq('is_active', true)
+      .order('price_eur'),
   ])
 
-  const error = appointments.error ?? treatments.error
+  const error = appointments.error ?? treatments.error ?? patients.error
   if (error) throw new Error(error.message)
 
   return (
@@ -45,7 +52,9 @@ export default async function CitasPage() {
       <h1 className="mb-6 text-2xl font-semibold">Citas</h1>
       <CitasView
         appointments={(appointments.data ?? []) as unknown as AppointmentRow[]}
-        treatments={(treatments.data ?? []) as BillingTreatment[]}
+        treatments={(treatments.data ?? []) as BookableTreatment[]}
+        patients={patients.data ?? []}
+        variants={variants.data ?? []}
       />
     </div>
   )
