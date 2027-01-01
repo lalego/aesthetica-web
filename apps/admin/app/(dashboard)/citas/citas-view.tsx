@@ -33,10 +33,6 @@ export function CitasView({ appointments, treatments, patients, variants }: Cita
   return (
     <div>
       <div className="mb-4 flex justify-end gap-1">
-        <Button size="sm" className="mr-2" onClick={() => openPanel(null)}>
-          <Plus />
-          Nueva cita
-        </Button>
         <Button
           variant={mode === 'calendar' ? 'secondary' : 'ghost'}
           size="sm"
@@ -60,6 +56,15 @@ export function CitasView({ appointments, treatments, patients, variants }: Cita
       ) : (
         <AppointmentsTable appointments={appointments} treatments={treatments} />
       )}
+
+      <Button
+        size="icon-lg"
+        className="fixed right-7 bottom-7 z-20 size-14 rounded-full shadow-lg"
+        aria-label="Nueva cita"
+        onClick={() => openPanel(null)}
+      >
+        <Plus />
+      </Button>
 
       <NewAppointmentPanel
         open={panelOpen}
