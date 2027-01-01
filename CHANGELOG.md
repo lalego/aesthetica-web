@@ -14,6 +14,8 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+## 1.3.1 — 2027-01-01
+
 ### Cambios
 - Calendario de citas en ordenador: el selector de fecha pasa a ser un botón con el día y el horario (como Booksy) que abre el mes, con el número de semana a la izquierda, hoy en rojo y los domingos y otros meses en gris.
 
