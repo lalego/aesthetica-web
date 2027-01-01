@@ -9,11 +9,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover'
 import { cn } from '@/lib/utils'
 import type { BillingTreatment } from '@/lib/invoices'
 import type { AppointmentRow } from './appointments-table'
 import { updateAppointmentSlot } from './actions'
 import { AppointmentPanel } from './appointment-panel'
+import { MonthPicker } from './month-picker'
 import type { AppointmentDraft } from './new-appointment-dialog'
 
 const SLOT_MIN = 15
@@ -90,6 +92,9 @@ function daysBetween(a: Date, b: Date) {
   const utcB = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate())
   return Math.round((utcB - utcA) / 86_400_000)
 }
+
+const MONTHS_SHORT = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+const shortDate = (d: Date) => `${d.getDate()} ${MONTHS_SHORT[d.getMonth()]}.`
 
 const timeFormatter = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit' })
 
@@ -198,6 +203,7 @@ export function WeekCalendar({
   const [date, setDate] = useState(() => skipSunday(new Date()))
   const [view, setView] = useState<'day' | 'week'>('week')
   const [monthOpen, setMonthOpen] = useState(false)
+  const [pickerOpen, setPickerOpen] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [now, setNow] = useState<Date | null>(null)
   const [hover, setHover] = useState<{ dayIndex: number; min: number } | null>(null)
@@ -294,17 +300,14 @@ export function WeekCalendar({
     })
   }
 
-  const label =
-    view === 'day'
-      ? date.toLocaleDateString('es-ES', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric',
-        })
-      : `${days[0].toLocaleDateString('es-ES', { day: 'numeric', month: 'short' })} – ${days[
-          days.length - 1
-        ].toLocaleDateString('es-ES', { day: 'numeric', month: 'short', year: 'numeric' })}`
+  const desktopTitle =
+    effectiveView === 'day'
+      ? `${DAY_LABELS[date.getDay()]}., ${shortDate(date)}`
+      : `${shortDate(days[0])} – ${shortDate(days[days.length - 1])}`
+  const desktopHours =
+    effectiveView === 'day' && date.getDay() === 0
+      ? 'Cerrado'
+      : `${toHHMM(OPEN_MIN)} - ${toHHMM(effectiveView === 'day' ? closeMinFor(date) : CLOSE_MIN)}`
 
   // ── Arrastrar (mover) y redimensionar ────────────────────────────────────
 
@@ -643,27 +646,39 @@ export function WeekCalendar({
         mobileHeader
       ) : (
         <div className="mb-4 flex flex-wrap items-center gap-2">
-          <Button variant="outline" size="icon-sm" onClick={() => step(-1)} aria-label="Anterior">
+          <Button variant="outline" size="icon" onClick={() => step(-1)} aria-label="Anterior">
             <ChevronLeft />
           </Button>
-          <Button variant="outline" size="sm" onClick={() => setDate(skipSunday(new Date()))}>
-            Hoy
-          </Button>
-          <Button variant="outline" size="icon-sm" onClick={() => step(1)} aria-label="Siguiente">
+          <Popover open={pickerOpen} onOpenChange={setPickerOpen}>
+            <PopoverTrigger asChild>
+              <button
+                type="button"
+                className="flex h-10 min-w-44 flex-col items-center justify-center rounded-lg border bg-background px-3 leading-tight hover:bg-muted"
+              >
+                <span className="flex items-center gap-1 text-sm font-semibold">
+                  {desktopTitle}
+                  <ChevronDown className="size-4 text-muted-foreground" />
+                </span>
+                <span className="text-xs text-muted-foreground">{desktopHours}</span>
+              </button>
+            </PopoverTrigger>
+            <PopoverContent align="start" className="w-auto">
+              <MonthPicker
+                selected={date}
+                today={now}
+                onPick={(day) => {
+                  setDate(skipSunday(day))
+                  setPickerOpen(false)
+                }}
+              />
+            </PopoverContent>
+          </Popover>
+          <Button variant="outline" size="icon" onClick={() => step(1)} aria-label="Siguiente">
             <ChevronRight />
           </Button>
-          <span className="ml-2 text-sm font-medium first-letter:uppercase">{label}</span>
-          <input
-            type="date"
-            aria-label="Ir a la fecha"
-            value={toDateStr(date)}
-            onChange={(e) => {
-              if (!e.target.value) return
-              const [y, m, d] = e.target.value.split('-').map(Number)
-              setDate(skipSunday(new Date(y, m - 1, d)))
-            }}
-            className="h-7 rounded-lg border bg-background px-2 text-xs"
-          />
+          <Button variant="outline" onClick={() => setDate(skipSunday(new Date()))}>
+            Hoy
+          </Button>
           {isSaving && <span className="text-xs text-muted-foreground">Guardando…</span>}
 
           <div className="ml-auto flex gap-1">
