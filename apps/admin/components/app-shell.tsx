@@ -19,7 +19,7 @@ export function AppShell({ userEmail, children }: AppShellProps) {
   const section = NAV_ITEMS.find(({ href }) => pathname.startsWith(href))
 
   return (
-    <div className="flex h-screen overflow-hidden bg-sidebar">
+    <div className="flex h-dvh overflow-hidden bg-sidebar">
       <AppSidebar userEmail={userEmail} className="hidden md:flex" />
 
       {/* Panel móvil */}
@@ -42,13 +42,14 @@ export function AppShell({ userEmail, children }: AppShellProps) {
 
       <div className="flex min-w-0 flex-1 flex-col md:py-2 md:pr-2">
         <div className="flex min-h-0 flex-1 flex-col overflow-hidden bg-background md:rounded-xl md:border md:shadow-sm">
-          <header className="flex h-12 shrink-0 items-center gap-2 border-b px-4 md:px-6">
+          <header className="flex h-14 shrink-0 items-center gap-2 border-b px-4 md:px-6">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
-              className="-ml-1 rounded-md p-1.5 text-muted-foreground hover:bg-accent hover:text-accent-foreground md:hidden"
+              aria-label="Abrir menú"
+              className="-ml-2 flex size-11 shrink-0 touch-manipulation items-center justify-center rounded-lg text-foreground hover:bg-accent active:bg-accent md:hidden"
             >
-              <Menu className="size-4" />
+              <Menu className="size-6" />
               <span className="sr-only">Abrir menú</span>
             </button>
             <nav className="flex items-center gap-1.5 text-sm text-muted-foreground">

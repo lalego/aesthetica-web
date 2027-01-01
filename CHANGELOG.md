@@ -14,6 +14,9 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+### Correcciones
+- Panel en el móvil: el botón del menú hamburguesa es más grande (44 px) y se ve mejor, así que es fácil acertar al tocarlo en iPhone.
+
 ## 1.2.0 — 2027-01-01
 
 ### Novedades
