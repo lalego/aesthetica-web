@@ -14,6 +14,8 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+## 1.2.0 — 2027-01-01
+
 ### Novedades
 - **Citas en el panel**, al estilo Booksy: vista Día y Semana con franjas de 15 minutos y línea de la hora actual; nueva cita con el botón "+" o pulsando un hueco del calendario (panel lateral con buscador de cliente, servicios con variantes, hora de fin y total); arrastrar una cita para moverla y tirar de su borde para cambiar la duración; panel de la cita con estado, fecha, notas y factura. Colores por categoría de tratamiento.
 - Avisos de nuevas reservas por correo (Resend) y WhatsApp (Cloud API), pendientes de configurar las credenciales y activar la migración en producción.
