@@ -56,5 +56,7 @@ export async function proxy(request: NextRequest) {
 
 export const config = {
   // api/keepalive: la llama el cron de Vercel sin sesión (ver su route.ts).
-  matcher: ['/((?!_next/static|_next/image|favicon.ico|api/keepalive).*)'],
+  // icon.png y apple-icon.png: el navegador y el iPhone los piden sin cookies (pestaña de
+  // login, "Añadir a pantalla de inicio"); si se redirigen a /login, el icono no carga.
+  matcher: ['/((?!_next/static|_next/image|favicon.ico|icon\\.png|apple-icon\\.png|api/keepalive).*)'],
 }
