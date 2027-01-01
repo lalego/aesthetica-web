@@ -14,6 +14,8 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+## 1.4.3 — 2027-01-02
+
 ### Cambios
 - Iconos: el de la pantalla de inicio del iPhone de la web pasa de dorado a verde, y el panel de gestión estrena el suyo (la flor de loto en crema sobre el verde de la marca). Los iconos del panel ya cargan también sin sesión, en la pantalla de inicio de sesión.
 
