@@ -64,6 +64,51 @@ export async function rescheduleAppointment(id: string, newScheduledAt: string) 
   revalidatePath('/citas')
 }
 
+/** Mover (arrastrar) o cambiar la duración (redimensionar) desde el calendario. */
+export async function updateAppointmentSlot(
+  id: string,
+  newScheduledAt: string,
+  newDurationMin: number
+) {
+  await verifySession()
+
+  const start = new Date(newScheduledAt)
+  if (Number.isNaN(start.getTime())) throw new Error('Fecha u hora no válidas.')
+  if (!Number.isInteger(newDurationMin) || newDurationMin < 5 || newDurationMin > 600) {
+    throw new Error('Duración no válida.')
+  }
+
+  const { data: current, error: fetchError } = await supabaseAdmin
+    .from('appointments')
+    .select('status')
+    .eq('id', id)
+    .single()
+  if (fetchError) throw new Error(fetchError.message)
+
+  if (current.status === 'pending' || current.status === 'confirmed') {
+    await assertSlotFree(start, newDurationMin, id)
+  }
+
+  const { error } = await supabaseAdmin
+    .from('appointments')
+    .update({ scheduled_at: start.toISOString(), duration_min: newDurationMin })
+    .eq('id', id)
+  if (error) throw new Error(error.message)
+
+  revalidatePath('/citas')
+}
+
+export async function updateAppointmentNotes(id: string, notes: string) {
+  await verifySession()
+
+  const { error } = await supabaseAdmin
+    .from('appointments')
+    .update({ notes: notes.trim() || null })
+    .eq('id', id)
+  if (error) throw new Error(error.message)
+  revalidatePath('/citas')
+}
+
 export interface CreateAppointmentInput {
   /** Paciente existente; si es null, se crea uno con `newPatient`. */
   patient_id: string | null
