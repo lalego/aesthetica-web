@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Calendar, List, Plus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import { AppointmentsTable, type AppointmentRow } from './appointments-table'
 import {
   NewAppointmentPanel,
@@ -32,7 +33,7 @@ export function CitasView({ appointments, treatments, patients, variants }: Cita
 
   return (
     <div>
-      <div className="mb-4 flex justify-end gap-1">
+      <div className={cn('mb-4 flex justify-end gap-1', mode === 'calendar' && 'max-md:hidden')}>
         <Button
           variant={mode === 'calendar' ? 'secondary' : 'ghost'}
           size="sm"
@@ -52,7 +53,12 @@ export function CitasView({ appointments, treatments, patients, variants }: Cita
       </div>
 
       {mode === 'calendar' ? (
-        <WeekCalendar appointments={appointments} treatments={treatments} onSlotClick={openPanel} />
+        <WeekCalendar
+          appointments={appointments}
+          treatments={treatments}
+          onSlotClick={openPanel}
+          onShowList={() => setMode('list')}
+        />
       ) : (
         <AppointmentsTable appointments={appointments} treatments={treatments} />
       )}

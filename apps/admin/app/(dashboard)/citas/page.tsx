@@ -49,7 +49,7 @@ export default async function CitasPage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-2xl font-semibold">Citas</h1>
+      <h1 className="mb-6 text-2xl font-semibold max-md:hidden">Citas</h1>
       <CitasView
         appointments={(appointments.data ?? []) as unknown as AppointmentRow[]}
         treatments={(treatments.data ?? []) as BookableTreatment[]}

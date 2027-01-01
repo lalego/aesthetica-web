@@ -1,8 +1,14 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState, useTransition } from 'react'
-import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, useTransition } from 'react'
+import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, MoreVertical } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from '@/components/ui/dropdown-menu'
 import { cn } from '@/lib/utils'
 import type { BillingTreatment } from '@/lib/invoices'
 import type { AppointmentRow } from './appointments-table'
@@ -11,14 +17,19 @@ import { AppointmentPanel } from './appointment-panel'
 import type { AppointmentDraft } from './new-appointment-dialog'
 
 const SLOT_MIN = 15
-const PX_PER_MIN = 16 / 15 // 64 px por hora
 const OPEN_MIN = 10 * 60
-const CLOSE_MIN = 20 * 60 // Lun–Vie; Sábado cierra a las 18:00
+const CLOSE_MIN = 20 * 60 // Lun–Vie; Sábado cierra a las 18:00; domingo cerrado
 const SAT_CLOSE_MIN = 18 * 60
-const GRID_HEIGHT = (CLOSE_MIN - OPEN_MIN) * PX_PER_MIN
 const HEADER_HEIGHT = 48
+const LONG_PRESS_MS = 350 // en el móvil, mantener pulsada una cita para moverla
+
+// Escritorio: 10–20 h a 64 px/hora. Móvil (estilo Booksy): 9–21 h, 75 px/hora y con
+// las horas fuera de horario rayadas.
+const DESKTOP = { pxPerMin: 64 / 60, gridStart: OPEN_MIN, gridEnd: CLOSE_MIN }
+const MOBILE = { pxPerMin: 1.25, gridStart: 9 * 60, gridEnd: 21 * 60 }
 
 const DAY_LABELS = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb']
+const STRIP_LABELS = ['LUN', 'MAR', 'MIÉ', 'JUE', 'VIE', 'SÁB', 'DOM']
 
 // Color por categoría del tratamiento; el estado se distingue por el estilo del borde y el texto.
 const CATEGORY_STYLES: Record<string, string> = {
@@ -30,19 +41,37 @@ const CATEGORY_STYLES: Record<string, string> = {
 }
 const DEFAULT_STYLE = 'border-l-neutral-400 bg-neutral-100 text-neutral-900'
 
+// Móvil: bloques de color sólido, como en Booksy.
+const MOBILE_CATEGORY_STYLES: Record<string, string> = {
+  facial: 'bg-rose-300',
+  corporal: 'bg-sky-300',
+  laser: 'bg-violet-300',
+  capilar: 'bg-teal-300',
+  bienestar: 'bg-lime-400',
+}
+const MOBILE_DEFAULT_STYLE = 'bg-neutral-300'
+
+const HATCH_STYLE: React.CSSProperties = {
+  backgroundColor: 'rgb(0 0 0 / 0.02)',
+  backgroundImage:
+    'repeating-linear-gradient(135deg, transparent 0, transparent 4px, rgb(0 0 0 / 0.07) 4px, rgb(0 0 0 / 0.07) 5px)',
+}
+
 const pad = (n: number) => String(n).padStart(2, '0')
 const toDateStr = (d: Date) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 const toHHMM = (min: number) => `${pad(Math.floor(min / 60))}:${pad(min % 60)}`
 const minutesOf = (d: Date) => d.getHours() * 60 + d.getMinutes()
-const closeMinFor = (day: Date) => (day.getDay() === 6 ? SAT_CLOSE_MIN : CLOSE_MIN)
+const closeMinFor = (day: Date) =>
+  day.getDay() === 0 ? OPEN_MIN : day.getDay() === 6 ? SAT_CLOSE_MIN : CLOSE_MIN // domingo: nada abierto
 const clamp = (value: number, min: number, max: number) => Math.min(Math.max(value, min), max)
 const snap = (minutes: number) => Math.round(minutes / SLOT_MIN) * SLOT_MIN
+const sameDay = (a: Date, b: Date) => toDateStr(a) === toDateStr(b)
 
 function startOfDay(date: Date) {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate())
 }
 
-// El estudio no abre los domingos: la navegación los salta.
+// En escritorio el estudio no abre los domingos y la navegación los salta.
 function skipSunday(date: Date, direction: 1 | -1 = 1) {
   const d = startOfDay(date)
   if (d.getDay() === 0) d.setDate(d.getDate() + direction)
@@ -63,6 +92,21 @@ function daysBetween(a: Date, b: Date) {
 }
 
 const timeFormatter = new Intl.DateTimeFormat('es-ES', { hour: '2-digit', minute: '2-digit' })
+
+// Igual que el breakpoint `md` de Tailwind. En el servidor (y en la hidratación) es falso:
+// el HTML inicial es el de escritorio y el móvil cambia justo después.
+const MOBILE_QUERY = '(max-width: 767.98px)'
+function useIsMobile() {
+  return useSyncExternalStore(
+    (onChange) => {
+      const query = window.matchMedia(MOBILE_QUERY)
+      query.addEventListener('change', onChange)
+      return () => query.removeEventListener('change', onChange)
+    },
+    () => window.matchMedia(MOBILE_QUERY).matches,
+    () => false
+  )
+}
 
 interface Placed {
   appointment: AppointmentRow
@@ -125,6 +169,8 @@ interface DragState {
   origStartMin: number
   origDuration: number
   origDayIndex: number
+  /** Con ratón, desde el primer momento; con el dedo, tras mantener pulsado. */
+  armed: boolean
   moved: boolean
   last: DragPreview
 }
@@ -134,11 +180,24 @@ interface WeekCalendarProps {
   treatments: BillingTreatment[]
   /** Se llama al pulsar un hueco libre: abre el panel de nueva cita con esa fecha y hora. */
   onSlotClick?: (draft: AppointmentDraft) => void
+  /** Móvil: el menú de la cabecera ofrece pasar a la lista de citas. */
+  onShowList?: () => void
 }
 
-export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCalendarProps) {
+export function WeekCalendar({
+  appointments,
+  treatments,
+  onSlotClick,
+  onShowList,
+}: WeekCalendarProps) {
+  const isMobile = useIsMobile()
+  const { pxPerMin, gridStart, gridEnd } = isMobile ? MOBILE : DESKTOP
+  const gridHeight = (gridEnd - gridStart) * pxPerMin
+  const headerHeight = isMobile ? 0 : HEADER_HEIGHT
+
   const [date, setDate] = useState(() => skipSunday(new Date()))
   const [view, setView] = useState<'day' | 'week'>('week')
+  const [monthOpen, setMonthOpen] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [now, setNow] = useState<Date | null>(null)
   const [hover, setHover] = useState<{ dayIndex: number; min: number } | null>(null)
@@ -155,6 +214,7 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
   const columnRefs = useRef<(HTMLDivElement | null)[]>([])
   const dragRef = useRef<DragState | null>(null)
   const justDraggedRef = useRef(false)
+  const swipeStartX = useRef<number | null>(null)
 
   // La hora actual se calcula en el cliente para que el primer render coincida con el del servidor.
   useEffect(() => {
@@ -166,15 +226,27 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
     }
   }, [])
 
+  // Con el dedo, una vez mantenida la pulsación hay que impedir que la página haga scroll
+  // mientras se arrastra la cita. Tiene que ser un listener no pasivo.
+  useEffect(() => {
+    const blockScroll = (event: TouchEvent) => {
+      if (dragRef.current?.armed) event.preventDefault()
+    }
+    window.addEventListener('touchmove', blockScroll, { passive: false })
+    return () => window.removeEventListener('touchmove', blockScroll)
+  }, [])
+
+  const effectiveView = isMobile ? 'day' : view
+
   const days = useMemo(() => {
-    if (view === 'day') return [date]
+    if (effectiveView === 'day') return [date]
     const monday = startOfWeek(date)
     return Array.from({ length: 6 }, (_, i) => {
       const d = new Date(monday)
       d.setDate(monday.getDate() + i)
       return d
     })
-  }, [date, view])
+  }, [date, effectiveView])
 
   const categoryByTreatment = useMemo(
     () => new Map(treatments.map((t) => [t.id, t.category as string])),
@@ -206,18 +278,18 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
 
       if (dayIndex < 0 || dayIndex >= days.length) continue
       const startMin = minutesOf(start)
-      if (startMin < OPEN_MIN || startMin >= CLOSE_MIN) continue
+      if (startMin < gridStart || startMin >= gridEnd) continue
 
       byDay[dayIndex].push({ appointment, startMin, endMin: startMin + duration })
     }
 
     return byDay.map(layoutLanes)
-  }, [appointments, days, drag, overrides])
+  }, [appointments, days, drag, overrides, gridStart, gridEnd])
 
   const step = (direction: 1 | -1) => {
     setDate((prev) => {
       const next = new Date(prev)
-      next.setDate(prev.getDate() + (view === 'week' ? 7 * direction : direction))
+      next.setDate(prev.getDate() + (effectiveView === 'week' ? 7 * direction : direction))
       return skipSunday(next, direction)
     })
   }
@@ -285,7 +357,8 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
   ) => {
     if (event.button !== 0) return
     event.stopPropagation()
-    event.preventDefault()
+    const isTouch = event.pointerType === 'touch'
+    if (!isTouch) event.preventDefault()
     setError(null)
 
     const duration = placed.endMin - placed.startMin
@@ -297,10 +370,22 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
       origStartMin: placed.startMin,
       origDuration: duration,
       origDayIndex: dayIndex,
+      armed: !isTouch,
       moved: false,
       last: { id: placed.appointment.id, dayIndex, startMin: placed.startMin, duration },
     }
     dragRef.current = state
+
+    // Con el dedo, el arrastre solo empieza tras mantener pulsado: antes de eso, un
+    // movimiento es un scroll de la página.
+    let holdTimer: ReturnType<typeof setTimeout> | undefined
+    if (isTouch) {
+      holdTimer = setTimeout(() => {
+        state.armed = true
+        navigator.vibrate?.(10)
+        setDrag(state.last)
+      }, LONG_PRESS_MS)
+    }
 
     const columnAt = (clientX: number) => {
       const rects = columnRefs.current
@@ -312,19 +397,35 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
       return first && clientX < first.left ? 0 : days.length - 1
     }
 
+    const teardown = () => {
+      clearTimeout(holdTimer)
+      window.removeEventListener('pointermove', onMove)
+      window.removeEventListener('pointerup', onUp)
+      window.removeEventListener('pointercancel', onCancel)
+      dragRef.current = null
+    }
+
     const onMove = (ev: PointerEvent) => {
       const dx = ev.clientX - state.startX
       const dy = ev.clientY - state.startY
+      if (!state.armed) {
+        // Se movió antes de tiempo: es un scroll, no un arrastre.
+        if (Math.hypot(dx, dy) > 8) {
+          teardown()
+          setDrag(null)
+        }
+        return
+      }
       if (!state.moved && Math.hypot(dx, dy) < 5) return
       state.moved = true
 
-      const deltaMin = snap(dy / PX_PER_MIN)
+      const deltaMin = snap(dy / pxPerMin)
       if (state.mode === 'move') {
-        const target = mode === 'move' ? columnAt(ev.clientX) : state.origDayIndex
+        const target = columnAt(ev.clientX)
         const startMin = clamp(
           state.origStartMin + deltaMin,
           OPEN_MIN,
-          closeMinFor(days[target]) - SLOT_MIN
+          Math.max(OPEN_MIN, closeMinFor(days[target]) - SLOT_MIN)
         )
         state.last = { id: state.id, dayIndex: target, startMin, duration: state.origDuration }
       } else {
@@ -332,24 +433,20 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
           SLOT_MIN,
           closeMinFor(days[state.origDayIndex]) - state.origStartMin
         )
-        const duration = clamp(state.origDuration + deltaMin, SLOT_MIN, maxDuration)
+        const next = clamp(state.origDuration + deltaMin, SLOT_MIN, maxDuration)
         state.last = {
           id: state.id,
           dayIndex: state.origDayIndex,
           startMin: state.origStartMin,
-          duration,
+          duration: next,
         }
       }
       setDrag(state.last)
     }
 
-    const finish = (cancelled: boolean) => {
-      window.removeEventListener('pointermove', onMove)
-      window.removeEventListener('pointerup', onUp)
-      window.removeEventListener('pointercancel', onCancel)
-      dragRef.current = null
+    const onUp = () => {
+      teardown()
       setDrag(null)
-      if (cancelled) return
       if (!state.moved) {
         if (state.mode === 'move') setSelectedId(state.id)
         return
@@ -362,8 +459,10 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
       }, 100)
       commit(state)
     }
-    const onUp = () => finish(false)
-    const onCancel = () => finish(true)
+    const onCancel = () => {
+      teardown()
+      setDrag(null)
+    }
 
     window.addEventListener('pointermove', onMove)
     window.addEventListener('pointerup', onUp)
@@ -372,74 +471,249 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
 
   const slotAt = (event: React.PointerEvent | React.MouseEvent, day: Date) => {
     const rect = event.currentTarget.getBoundingClientRect()
-    const min = OPEN_MIN + Math.floor((event.clientY - rect.top) / PX_PER_MIN / SLOT_MIN) * SLOT_MIN
+    const min = gridStart + Math.floor((event.clientY - rect.top) / pxPerMin / SLOT_MIN) * SLOT_MIN
     return min >= OPEN_MIN && min < closeMinFor(day) ? min : null
   }
 
   const selected = selectedId ? (appointments.find((a) => a.id === selectedId) ?? null) : null
   const todayStr = now ? toDateStr(now) : null
-  const hourMarks = Array.from({ length: (CLOSE_MIN - OPEN_MIN) / 60 }, (_, i) => OPEN_MIN + i * 60)
+  const labelStep = isMobile ? SLOT_MIN : 60
+  const labelMarks = Array.from(
+    { length: Math.ceil((gridEnd - gridStart) / labelStep) },
+    (_, i) => gridStart + i * labelStep
+  )
+  const lineStep = isMobile ? SLOT_MIN : 30
+  const lineCount = Math.ceil((gridEnd - gridStart) / lineStep)
 
-  return (
-    <div>
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <Button variant="outline" size="icon-sm" onClick={() => step(-1)} aria-label="Anterior">
-          <ChevronLeft />
-        </Button>
-        <Button variant="outline" size="sm" onClick={() => setDate(skipSunday(new Date()))}>
-          Hoy
-        </Button>
-        <Button variant="outline" size="icon-sm" onClick={() => step(1)} aria-label="Siguiente">
-          <ChevronRight />
-        </Button>
-        <span className="ml-2 text-sm font-medium first-letter:uppercase">{label}</span>
-        <input
-          type="date"
-          aria-label="Ir a la fecha"
-          value={toDateStr(date)}
-          onChange={(e) => {
-            if (!e.target.value) return
-            const [y, m, d] = e.target.value.split('-').map(Number)
-            setDate(skipSunday(new Date(y, m - 1, d)))
-          }}
-          className="h-7 rounded-lg border bg-background px-2 text-xs"
-        />
-        {isSaving && <span className="text-xs text-muted-foreground">Guardando…</span>}
+  // ── Cabecera móvil (estilo Booksy) ───────────────────────────────────────
 
-        <div className="ml-auto flex gap-1">
-          <Button
-            variant={view === 'day' ? 'secondary' : 'ghost'}
-            size="sm"
-            onClick={() => setView('day')}
-          >
-            Día
-          </Button>
-          <Button
-            variant={view === 'week' ? 'secondary' : 'ghost'}
-            size="sm"
-            onClick={() => setView('week')}
-          >
-            Semana
-          </Button>
-        </div>
+  const monday = startOfWeek(date)
+  const stripDays = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date(monday)
+    d.setDate(monday.getDate() + i)
+    return d
+  })
+  const monthWeeks = useMemo(() => {
+    const first = new Date(date.getFullYear(), date.getMonth(), 1)
+    const last = new Date(date.getFullYear(), date.getMonth() + 1, 0)
+    const weeks: Date[][] = []
+    const cursor = startOfWeek(first)
+    while (cursor <= last) {
+      const week: Date[] = []
+      for (let i = 0; i < 7; i++) {
+        week.push(new Date(cursor))
+        cursor.setDate(cursor.getDate() + 1)
+      }
+      weeks.push(week)
+    }
+    return weeks
+  }, [date])
+
+  const moveMonth = (direction: 1 | -1) => {
+    setDate((prev) => {
+      const lastDay = new Date(prev.getFullYear(), prev.getMonth() + direction + 1, 0).getDate()
+      return new Date(
+        prev.getFullYear(),
+        prev.getMonth() + direction,
+        Math.min(prev.getDate(), lastDay)
+      )
+    })
+  }
+
+  const pickDay = (day: Date) => {
+    setDate(day)
+    setMonthOpen(false)
+  }
+
+  const dayCell = (day: Date, dimmed = false) => {
+    const isSelected = sameDay(day, date)
+    const isToday = toDateStr(day) === todayStr
+    return (
+      <button
+        key={toDateStr(day)}
+        type="button"
+        onClick={() => pickDay(day)}
+        aria-label={day.toLocaleDateString('es-ES', {
+          weekday: 'long',
+          day: 'numeric',
+          month: 'long',
+        })}
+        aria-pressed={isSelected}
+        className="flex h-12 items-center justify-center"
+      >
+        <span
+          className={cn(
+            'flex size-11 items-center justify-center rounded-full text-lg',
+            isSelected && 'bg-foreground font-medium text-background',
+            !isSelected && isToday && 'bg-rose-100 font-medium text-rose-700',
+            !isSelected && !isToday && dimmed && 'text-muted-foreground/40'
+          )}
+        >
+          {day.getDate()}
+        </span>
+      </button>
+    )
+  }
+
+  const mobileTitle = todayStr && toDateStr(date) === todayStr
+    ? 'Hoy'
+    : date.toLocaleDateString('es-ES', { weekday: 'short', day: 'numeric', month: 'short' })
+  const mobileHours =
+    date.getDay() === 0 ? 'Cerrado' : `${toHHMM(OPEN_MIN)} - ${toHHMM(closeMinFor(date))}`
+
+  const mobileHeader = (
+    <div className="sticky -top-4 z-30 -mx-4 -mt-4 border-b bg-background px-4 pt-3 pb-1">
+      <div className="flex items-center justify-between">
+        <button
+          type="button"
+          onClick={() => setMonthOpen((open) => !open)}
+          aria-expanded={monthOpen}
+          className="flex flex-col items-start text-left"
+        >
+          <span className="flex items-center gap-1.5 text-xl font-semibold">
+            {mobileTitle}
+            {monthOpen ? <ChevronUp className="size-5" /> : <ChevronDown className="size-5" />}
+          </span>
+          <span className="text-sm text-foreground/80">{mobileHours}</span>
+        </button>
+
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button variant="secondary" size="icon-lg" className="size-11" aria-label="Más opciones">
+              <MoreVertical className="size-5" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end">
+            <DropdownMenuItem onSelect={() => setDate(skipSunday(new Date()))}>Ir a hoy</DropdownMenuItem>
+            <DropdownMenuItem onSelect={() => onShowList?.()}>Ver como lista</DropdownMenuItem>
+          </DropdownMenuContent>
+        </DropdownMenu>
       </div>
 
-      {error && <p className="mb-3 text-sm text-destructive">{error}</p>}
+      {monthOpen && (
+        <div className="mt-2 flex items-center justify-between">
+          <Button variant="ghost" size="icon-lg" aria-label="Mes anterior" onClick={() => moveMonth(-1)}>
+            <ChevronLeft />
+          </Button>
+          <span className="text-sm font-medium first-letter:uppercase">
+            {date.toLocaleDateString('es-ES', { month: 'long', year: 'numeric' })}
+          </span>
+          <Button variant="ghost" size="icon-lg" aria-label="Mes siguiente" onClick={() => moveMonth(1)}>
+            <ChevronRight />
+          </Button>
+        </div>
+      )}
 
-      <div className="flex overflow-x-auto rounded-lg border bg-background">
+      <div className="mt-3 grid grid-cols-7 text-center text-xs text-muted-foreground">
+        {STRIP_LABELS.map((name) => (
+          <span key={name}>{name}</span>
+        ))}
+      </div>
+
+      {/* Tira de la semana; deslizar a los lados cambia de semana. */}
+      <div
+        className="grid grid-cols-7 text-center"
+        onTouchStart={(e) => {
+          swipeStartX.current = e.touches[0].clientX
+        }}
+        onTouchEnd={(e) => {
+          const start = swipeStartX.current
+          swipeStartX.current = null
+          if (start === null) return
+          const dx = e.changedTouches[0].clientX - start
+          if (Math.abs(dx) > 50) {
+            setDate((prev) => {
+              const next = new Date(prev)
+              next.setDate(prev.getDate() + (dx < 0 ? 7 : -7))
+              return next
+            })
+          }
+        }}
+      >
+        {monthOpen
+          ? monthWeeks.flat().map((day) => dayCell(day, day.getMonth() !== date.getMonth()))
+          : stripDays.map((day) => dayCell(day))}
+      </div>
+    </div>
+  )
+
+  return (
+    <div className={cn(isMobile && 'pb-28')}>
+      {isMobile ? (
+        mobileHeader
+      ) : (
+        <div className="mb-4 flex flex-wrap items-center gap-2">
+          <Button variant="outline" size="icon-sm" onClick={() => step(-1)} aria-label="Anterior">
+            <ChevronLeft />
+          </Button>
+          <Button variant="outline" size="sm" onClick={() => setDate(skipSunday(new Date()))}>
+            Hoy
+          </Button>
+          <Button variant="outline" size="icon-sm" onClick={() => step(1)} aria-label="Siguiente">
+            <ChevronRight />
+          </Button>
+          <span className="ml-2 text-sm font-medium first-letter:uppercase">{label}</span>
+          <input
+            type="date"
+            aria-label="Ir a la fecha"
+            value={toDateStr(date)}
+            onChange={(e) => {
+              if (!e.target.value) return
+              const [y, m, d] = e.target.value.split('-').map(Number)
+              setDate(skipSunday(new Date(y, m - 1, d)))
+            }}
+            className="h-7 rounded-lg border bg-background px-2 text-xs"
+          />
+          {isSaving && <span className="text-xs text-muted-foreground">Guardando…</span>}
+
+          <div className="ml-auto flex gap-1">
+            <Button
+              variant={view === 'day' ? 'secondary' : 'ghost'}
+              size="sm"
+              onClick={() => setView('day')}
+            >
+              Día
+            </Button>
+            <Button
+              variant={view === 'week' ? 'secondary' : 'ghost'}
+              size="sm"
+              onClick={() => setView('week')}
+            >
+              Semana
+            </Button>
+          </div>
+        </div>
+      )}
+
+      {error && <p className={cn('mb-3 text-sm text-destructive', isMobile && 'mt-3')}>{error}</p>}
+      {isMobile && isSaving && <p className="mt-2 text-xs text-muted-foreground">Guardando…</p>}
+
+      <div
+        className={cn(
+          'flex overflow-x-auto bg-background',
+          isMobile ? '-mx-4 mt-2' : 'rounded-lg border'
+        )}
+      >
         {/* Columna de horas */}
-        <div className="w-14 shrink-0 border-r">
-          <div style={{ height: HEADER_HEIGHT }} className="border-b" />
-          <div className="relative" style={{ height: GRID_HEIGHT }}>
-            {hourMarks.map((min) => (
-              <span
-                key={min}
-                className="absolute right-1.5 -translate-y-1/2 text-xs text-muted-foreground first:translate-y-0"
-                style={{ top: (min - OPEN_MIN) * PX_PER_MIN }}
-              >
-                {toHHMM(min)}
-              </span>
-            ))}
+        <div className={cn('shrink-0', isMobile ? 'w-12' : 'w-14 border-r')}>
+          {!isMobile && <div style={{ height: headerHeight }} className="border-b" />}
+          <div className="relative" style={{ height: gridHeight }}>
+            {labelMarks.map((min) => {
+              const isHour = min % 60 === 0
+              return (
+                <span
+                  key={min}
+                  className={cn(
+                    'absolute right-1.5 -translate-y-1/2 text-muted-foreground',
+                    isMobile ? (isHour ? 'text-xs' : 'text-[11px] opacity-80') : 'text-xs',
+                    min === gridStart && 'translate-y-0'
+                  )}
+                  style={{ top: (min - gridStart) * pxPerMin }}
+                >
+                  {isMobile ? (isHour ? `${min / 60}:00` : String(min % 60)) : toHHMM(min)}
+                </span>
+              )
+            })}
           </div>
         </div>
 
@@ -448,36 +722,42 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
           const closeMin = closeMinFor(day)
           const isToday = toDateStr(day) === todayStr
           const nowMin = now && isToday ? minutesOf(now) : null
+          const hatches: [number, number][] = []
+          if (gridStart < OPEN_MIN) hatches.push([gridStart, OPEN_MIN])
+          if (closeMin < gridEnd) hatches.push([closeMin, gridEnd])
 
           return (
             <div
               key={toDateStr(day)}
               className={cn(
-                'flex-1 border-r last:border-r-0',
-                view === 'week' ? 'min-w-32' : 'min-w-64'
+                'flex-1',
+                !isMobile && 'border-r last:border-r-0',
+                !isMobile && (effectiveView === 'week' ? 'min-w-32' : 'min-w-64')
               )}
             >
-              <div
-                className="flex flex-col items-center justify-center border-b"
-                style={{ height: HEADER_HEIGHT }}
-              >
-                <span className="text-xs text-muted-foreground">{DAY_LABELS[day.getDay()]}</span>
-                <span
-                  className={cn(
-                    'flex size-6 items-center justify-center rounded-full text-sm font-medium',
-                    isToday && 'bg-primary text-primary-foreground'
-                  )}
+              {!isMobile && (
+                <div
+                  className="flex flex-col items-center justify-center border-b"
+                  style={{ height: headerHeight }}
                 >
-                  {day.getDate()}
-                </span>
-              </div>
+                  <span className="text-xs text-muted-foreground">{DAY_LABELS[day.getDay()]}</span>
+                  <span
+                    className={cn(
+                      'flex size-6 items-center justify-center rounded-full text-sm font-medium',
+                      isToday && 'bg-primary text-primary-foreground'
+                    )}
+                  >
+                    {day.getDate()}
+                  </span>
+                </div>
+              )}
 
               <div
                 ref={(el) => {
                   columnRefs.current[dayIndex] = el
                 }}
                 className="relative cursor-pointer"
-                style={{ height: GRID_HEIGHT }}
+                style={{ height: gridHeight }}
                 onClick={(e) => {
                   if (e.target !== e.currentTarget || justDraggedRef.current) return
                   const min = slotAt(e, day)
@@ -490,34 +770,45 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
                 }}
                 onPointerLeave={() => setHover(null)}
               >
-                {/* Líneas de hora y media hora */}
-                {Array.from({ length: (CLOSE_MIN - OPEN_MIN) / 30 }, (_, i) => (
+                {/* Líneas: cada hora sólida y, en móvil, cada 15 min discontinuas */}
+                {Array.from({ length: lineCount }, (_, i) => {
+                  const min = gridStart + i * lineStep
+                  const isHour = min % 60 === 0
+                  return (
+                    <div
+                      key={i}
+                      className={cn(
+                        'pointer-events-none absolute inset-x-0 border-t',
+                        isHour
+                          ? 'border-border'
+                          : isMobile
+                            ? 'border-dashed border-border/70'
+                            : 'border-border/40'
+                      )}
+                      style={{ top: i * lineStep * pxPerMin }}
+                    />
+                  )
+                })}
+
+                {/* Fuera de horario, rayado */}
+                {hatches.map(([from, to]) => (
                   <div
-                    key={i}
-                    className={cn(
-                      'pointer-events-none absolute inset-x-0 border-t',
-                      i % 2 === 0 ? 'border-border' : 'border-border/40'
-                    )}
-                    style={{ top: i * 30 * PX_PER_MIN }}
+                    key={from}
+                    className="pointer-events-none absolute inset-x-0"
+                    style={{
+                      ...HATCH_STYLE,
+                      top: (from - gridStart) * pxPerMin,
+                      height: (to - from) * pxPerMin,
+                    }}
                   />
                 ))}
 
-                {closeMin < CLOSE_MIN && (
-                  <div
-                    className="pointer-events-none absolute inset-x-0 bg-muted/60"
-                    style={{
-                      top: (closeMin - OPEN_MIN) * PX_PER_MIN,
-                      height: (CLOSE_MIN - closeMin) * PX_PER_MIN,
-                    }}
-                  />
-                )}
-
-                {hover?.dayIndex === dayIndex && (
+                {hover?.dayIndex === dayIndex && !isMobile && (
                   <div
                     className="pointer-events-none absolute inset-x-0.5 rounded-md bg-primary/10 px-1.5 text-xs leading-none text-primary"
                     style={{
-                      top: (hover.min - OPEN_MIN) * PX_PER_MIN,
-                      height: SLOT_MIN * PX_PER_MIN,
+                      top: (hover.min - gridStart) * pxPerMin,
+                      height: SLOT_MIN * pxPerMin,
                     }}
                   >
                     {toHHMM(hover.min)}
@@ -526,12 +817,18 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
 
                 {blocksByDay[dayIndex].map((placed) => {
                   const { appointment, startMin, endMin, lane, lanes } = placed
-                  const height = (endMin - startMin) * PX_PER_MIN - 2
+                  const height = (endMin - startMin) * pxPerMin - 2
                   const category = categoryByTreatment.get(appointment.treatment_id)
                   const isDragging = drag?.id === appointment.id
                   const status = appointment.status
                   const startDate = new Date(2000, 0, 1, 0, startMin)
                   const endDate = new Date(2000, 0, 1, 0, endMin)
+                  const service = [
+                    appointment.treatments?.name,
+                    appointment.treatment_variants?.name,
+                  ]
+                    .filter(Boolean)
+                    .join(' · ')
 
                   return (
                     <div
@@ -542,43 +839,59 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
                       onKeyDown={(e) => {
                         if (e.key === 'Enter' || e.key === ' ') setSelectedId(appointment.id)
                       }}
+                      onContextMenu={(e) => e.preventDefault()}
                       className={cn(
-                        'absolute cursor-grab touch-none overflow-hidden rounded-md border border-l-4 px-1.5 py-0.5 text-left text-xs leading-tight select-none',
-                        (category && CATEGORY_STYLES[category]) || DEFAULT_STYLE,
-                        status === 'pending' && 'border-dashed',
+                        'absolute cursor-grab touch-pan-y overflow-hidden text-left leading-tight select-none [-webkit-touch-callout:none]',
+                        isMobile
+                          ? cn(
+                              'px-3 py-1.5 text-sm text-neutral-900',
+                              (category && MOBILE_CATEGORY_STYLES[category]) || MOBILE_DEFAULT_STYLE,
+                              status === 'pending' &&
+                                'outline-2 -outline-offset-2 outline-dashed outline-neutral-700/60'
+                            )
+                          : cn(
+                              'rounded-md border border-l-4 px-1.5 py-0.5 text-xs',
+                              (category && CATEGORY_STYLES[category]) || DEFAULT_STYLE,
+                              status === 'pending' && 'border-dashed'
+                            ),
                         status === 'cancelled' && 'opacity-50',
                         status === 'completed' && 'opacity-80',
                         selectedId === appointment.id && 'ring-2 ring-primary',
                         isDragging && 'z-20 cursor-grabbing shadow-lg ring-2 ring-primary'
                       )}
                       style={{
-                        top: (startMin - OPEN_MIN) * PX_PER_MIN + 1,
+                        top: (startMin - gridStart) * pxPerMin + 1,
                         height,
-                        left: `calc(${(lane / lanes) * 100}% + 2px)`,
-                        width: `calc(${100 / lanes}% - 4px)`,
+                        left: `calc(${(lane / lanes) * 100}% + ${isMobile ? 1 : 2}px)`,
+                        width: `calc(${100 / lanes}% - ${isMobile ? 2 : 4}px)`,
                       }}
                     >
                       <div
                         className={cn(
-                          'flex items-center gap-1 truncate font-medium',
+                          'flex items-center gap-1 truncate font-semibold',
+                          !isMobile && 'font-medium',
                           status === 'cancelled' && 'line-through'
                         )}
                       >
-                        {status === 'completed' && <Check className="size-3 shrink-0" />}
+                        {status === 'completed' && (
+                          <Check className={cn('shrink-0', isMobile ? 'size-4' : 'size-3')} />
+                        )}
                         {timeFormatter.format(startDate)} – {timeFormatter.format(endDate)}
                       </div>
-                      <div className="truncate">{appointment.patients?.full_name ?? '—'}</div>
-                      {height >= 48 && (
-                        <div className="truncate opacity-75">
-                          {appointment.treatments?.name ?? '—'}
-                          {appointment.treatment_variants
-                            ? ` · ${appointment.treatment_variants.name}`
-                            : ''}
+                      {isMobile ? (
+                        <div className="truncate">
+                          {appointment.patients?.full_name ?? '—'}
+                          {service && height >= 40 ? ` • ${service}` : ''}
                         </div>
+                      ) : (
+                        <>
+                          <div className="truncate">{appointment.patients?.full_name ?? '—'}</div>
+                          {height >= 48 && <div className="truncate opacity-75">{service || '—'}</div>}
+                        </>
                       )}
                       <div
                         aria-hidden
-                        className="absolute inset-x-0 bottom-0 h-2 cursor-ns-resize"
+                        className="absolute inset-x-0 bottom-0 h-5 cursor-ns-resize touch-none md:h-2"
                         onPointerDown={(e) =>
                           handleBlockPointerDown(e, placed, dayIndex, 'resize')
                         }
@@ -587,10 +900,10 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
                   )
                 })}
 
-                {nowMin !== null && nowMin >= OPEN_MIN && nowMin < CLOSE_MIN && (
+                {nowMin !== null && nowMin >= gridStart && nowMin < gridEnd && (
                   <div
                     className="pointer-events-none absolute inset-x-0 z-10 h-px bg-red-500"
-                    style={{ top: (nowMin - OPEN_MIN) * PX_PER_MIN }}
+                    style={{ top: (nowMin - gridStart) * pxPerMin }}
                   >
                     <span className="absolute -top-[3px] -left-1 size-2 rounded-full bg-red-500" />
                   </div>
@@ -603,6 +916,17 @@ export function WeekCalendar({ appointments, treatments, onSlotClick }: WeekCale
 
       {appointments.length === 0 && (
         <p className="mt-4 text-muted-foreground">Todavía no hay citas.</p>
+      )}
+
+      {/* Volver a hoy (móvil) */}
+      {isMobile && todayStr && toDateStr(date) !== todayStr && (
+        <button
+          type="button"
+          onClick={() => setDate(new Date())}
+          className="fixed bottom-7 left-1/2 z-20 h-10 -translate-x-1/2 rounded-full border bg-background px-4 text-sm font-semibold shadow-md"
+        >
+          HOY
+        </button>
       )}
 
       <AppointmentPanel
