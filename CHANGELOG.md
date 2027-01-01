@@ -14,6 +14,8 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+## 1.3.0 — 2027-01-01
+
 ### Novedades
 - **Calendario de citas en el móvil, al estilo Booksy**: vista de un día con la tira de la semana y el mes desplegable, franjas de 15 minutos, horas fuera de horario rayadas, citas en bloques de color a todo el ancho, botón "HOY" y menú con acceso a la lista. Para mover o cambiar la duración de una cita con el dedo, se mantiene pulsada.
 
