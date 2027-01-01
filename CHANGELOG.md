@@ -9,12 +9,13 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 **Cómo sacar una versión:**
 1. Mientras se trabaja, apunta los cambios en "Sin publicar".
-2. Al publicar, renombra esa sección con el número y la fecha, y pon el mismo número en `version` de `package.json` (raíz, `apps/web`, `apps/admin` y `packages/shared`).
-3. Haz el commit (`release: vX.Y.Z`), la etiqueta (`git tag -a vX.Y.Z -m "..."`) y el push con etiquetas (`git push origin main --tags`).
+2. **Con cada despliegue** (cada push a `main`), saca una versión con `pnpm release` (PARCHE por defecto; `pnpm release minor` o `pnpm release major` para los otros). Hay que tener todo commiteado y "Sin publicar" con contenido. El script renombra esa sección con el número y la fecha, sube `version` en los cuatro `package.json` y hace el commit `release: vX.Y.Z` y la etiqueta.
+3. Haz el push con etiquetas: `git push origin main --tags`.
 
 ## Sin publicar
 
 ### Novedades
+- **Citas en el panel**, al estilo Booksy: vista Día y Semana con franjas de 15 minutos y línea de la hora actual; nueva cita con el botón "+" o pulsando un hueco del calendario (panel lateral con buscador de cliente, servicios con variantes, hora de fin y total); arrastrar una cita para moverla y tirar de su borde para cambiar la duración; panel de la cita con estado, fecha, notas y factura. Colores por categoría de tratamiento.
 - Avisos de nuevas reservas por correo (Resend) y WhatsApp (Cloud API), pendientes de configurar las credenciales y activar la migración en producción.
 - **Versión en ucraniano** en `/ua`: todas las páginas, los tratamientos y el formulario de reserva. El menú muestra las banderas de los otros dos idiomas.
 - Tratamientos de la portada agrupados por áreas (faciales, depilación láser, corporales, masajes, novias y regalos), cada una con su foto y sus tratamientos destacados. El catálogo completo con filtros sigue en la página de tratamientos.
@@ -25,6 +26,7 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 - Depilación láser: la página destaca el láser de diodo cuatri-onda y la plataforma 3 en 1 (diodo, luz pulsada SHR-OPT y ND:YAG), y se corrige la comparación con la luz pulsada.
 
 ### Cambios
+- Panel de gestión en iPhone y iPad: texto, iconos y botones un 12 % más grandes, y los campos a 16 px para que Safari no haga zoom al tocarlos. Android y ordenador no cambian.
 - Los precios se muestran con el símbolo € en todos los idiomas.
 - El selector de idioma del menú es una bandera (Reino Unido / España) en lugar de "EN" / "ES".
 - En tablet, el menú cabe en una línea: el botón de teléfono muestra solo el icono hasta pantallas grandes.
