@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useForm } from 'react-hook-form'
 import type { Resolver } from 'react-hook-form'
@@ -355,15 +355,16 @@ export const BookingSection = ({ preselect }: { preselect?: BookingPreselect }) 
                   {treatments.filter((treatment) => treatment.category === category).map((tr) => {
                     const selected = treatmentId === tr.id
                     return (
-                      <button key={tr.id} type="button" onClick={() => { setValue('treatment_id', tr.id, { shouldValidate: true }); const choices = tr.variants?.filter((variant) => variant.is_active) ?? []; setValue('variant_id', choices.length === 1 ? choices[0].id : ''); setVariantError(false) }} className={cn('flex min-h-16 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors', selected ? 'border-gold-500 bg-gold-50' : 'border-cream-300 bg-white hover:border-gold-400')}>
+                      <Fragment key={tr.id}>
+                      <button type="button" onClick={() => { setValue('treatment_id', tr.id, { shouldValidate: true }); const choices = tr.variants?.filter((variant) => variant.is_active) ?? []; setValue('variant_id', choices.length === 1 ? choices[0].id : ''); setVariantError(false) }} className={cn('flex min-h-16 items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left transition-colors', selected ? 'border-gold-500 bg-gold-50' : 'border-cream-300 bg-white hover:border-gold-400')}>
                         <span className="min-w-0"><span className="block text-sm font-medium text-neutral-900">{localizeTreatment(tr, lang).name}</span><span className="mt-1 block text-xs text-neutral-500">{tr.duration_min} {t.duration}{tr.price_eur != null ? ` · ${t.priceFrom} ${tr.price_eur} €` : ''}</span></span>
                         {selected ? <Check className="h-5 w-5 shrink-0 text-gold-600" /> : <ChevronRight className="h-5 w-5 shrink-0 text-neutral-400" />}
                       </button>
+                      {selected && activeVariants.length > 0 && <div className="space-y-2 sm:col-span-2"><p className="text-sm font-medium text-neutral-800">Elige sesión o bono</p>{activeVariants.map((variant) => <button key={variant.id} type="button" onClick={() => { setValue('variant_id', variant.id, { shouldValidate: true }); setVariantError(false) }} className={cn('flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left text-sm', variantId === variant.id ? 'border-gold-500 bg-gold-50' : 'border-cream-300 bg-white')}><span>{variant.name} · {variant.duration_min} {t.duration}</span><strong>{variant.price_eur} €</strong></button>)}{variantError && <p role="alert" className="text-center text-sm text-red-700">Selecciona una sesión o un bono.</p>}</div>}
+                      </Fragment>
                     )
                   })}
                 </div> : <p className="py-8 text-center text-sm text-neutral-500">{t.chooseTreatment}</p>}
-                {activeVariants.length > 0 && <div className="mt-4 space-y-2"><p className="text-sm font-medium text-neutral-800">Elige sesión o bono</p>{activeVariants.map((variant) => <button key={variant.id} type="button" onClick={() => { setValue('variant_id', variant.id, { shouldValidate: true }); setVariantError(false) }} className={cn('flex w-full items-center justify-between rounded-xl border px-4 py-3 text-left text-sm', variantId === variant.id ? 'border-gold-500 bg-gold-50' : 'border-cream-300 bg-white')}><span>{variant.name} · {variant.duration_min} {t.duration}</span><strong>{variant.price_eur} €</strong></button>)}</div>}
-                {variantError && <p role="alert" className="mt-2 text-center text-sm text-red-700">Selecciona una sesión o un bono.</p>}
                 {errors.treatment_id && <p role="alert" className="mt-2 text-center text-sm text-red-700">{errors.treatment_id.message}</p>}
               </div>
             )}

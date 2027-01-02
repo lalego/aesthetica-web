@@ -14,6 +14,9 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+### Cambios
+- Reserva en la web: al elegir un servicio con varias sesiones o bonos, las opciones aparecen justo debajo del servicio elegido y no al final de la lista.
+
 ## 1.4.3 — 2027-01-02
 
 ### Cambios
