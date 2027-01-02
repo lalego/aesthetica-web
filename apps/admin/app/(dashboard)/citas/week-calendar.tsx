@@ -15,6 +15,7 @@ import type { BillingTreatment } from '@/lib/invoices'
 import type { AppointmentRow } from './appointments-table'
 import { updateAppointmentSlot } from './actions'
 import { AppointmentPanel } from './appointment-panel'
+import type { VariantOption } from './new-appointment-dialog'
 import { MonthPicker } from './month-picker'
 import type { AppointmentDraft } from './new-appointment-dialog'
 
@@ -194,6 +195,7 @@ interface DragState {
 interface WeekCalendarProps {
   appointments: AppointmentRow[]
   treatments: BillingTreatment[]
+  variants: VariantOption[]
   /** Se llama al pulsar un hueco libre: abre el panel de nueva cita con esa fecha y hora. */
   onSlotClick?: (draft: AppointmentDraft) => void
   /** Móvil: el menú de la cabecera ofrece pasar a la lista de citas. */
@@ -203,6 +205,7 @@ interface WeekCalendarProps {
 export function WeekCalendar({
   appointments,
   treatments,
+  variants,
   onSlotClick,
   onShowList,
 }: WeekCalendarProps) {
@@ -1241,6 +1244,7 @@ export function WeekCalendar({
       <AppointmentPanel
         appointment={selected}
         treatments={treatments}
+        variants={variants}
         onClose={() => setSelectedId(null)}
       />
     </div>

@@ -34,6 +34,7 @@ export interface AppointmentRow {
   notes: string | null
   patient_id: string
   treatment_id: string
+  variant_id?: string | null
   patients: {
     full_name: string
     email: string | null

@@ -10,7 +10,7 @@ export default async function CitasPage() {
     const withVariants = await supabaseAdmin
       .from('appointments')
       .select(
-        'id, scheduled_at, duration_min, status, notes, patient_id, treatment_id, patients(full_name, email, phone, tax_id, address, postal_code), treatments(name), treatment_variants(name, price_eur), invoices(id, number)'
+        'id, scheduled_at, duration_min, status, notes, patient_id, treatment_id, variant_id, patients(full_name, email, phone, tax_id, address, postal_code), treatments(name), treatment_variants(name, price_eur), invoices(id, number)'
       )
       .order('scheduled_at', { ascending: true })
     if (!withVariants.error) return withVariants

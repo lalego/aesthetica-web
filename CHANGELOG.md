@@ -14,6 +14,10 @@ Novedades de cada versión de la web pública (`aestheticavanzada.com`) y del pa
 
 ## Sin publicar
 
+### Cambios
+- Panel de citas: al editar una cita se puede cambiar el servicio (y la sesión o bono). La duración pasa a ser la del nuevo servicio y se comprueba que no choque con otra cita.
+- Reserva en la web: las sesiones y bonos se distinguen mejor de los servicios (sangría, línea lateral, título en mayúsculas y selector redondo).
+
 ## 1.4.4 — 2027-01-02
 
 ### Cambios

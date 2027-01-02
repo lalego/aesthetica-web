@@ -15,9 +15,11 @@ import {
   rescheduleAppointment,
   setAppointmentStatus,
   updateAppointmentNotes,
+  updateAppointmentService,
   type AppointmentStatus,
 } from './actions'
 import { SidePanel } from './side-panel'
+import type { VariantOption } from './new-appointment-dialog'
 
 const STATUS_OPTIONS: { value: AppointmentStatus; label: string; active: string }[] = [
   { value: 'pending', label: 'Pendiente', active: 'border-amber-400 bg-amber-50 text-amber-900' },
@@ -50,10 +52,16 @@ const toTimeInput = (d: Date) => `${pad(d.getHours())}:${pad(d.getMinutes())}`
 interface AppointmentPanelProps {
   appointment: AppointmentRow | null
   treatments: BillingTreatment[]
+  variants: VariantOption[]
   onClose: () => void
 }
 
-export function AppointmentPanel({ appointment, treatments, onClose }: AppointmentPanelProps) {
+export function AppointmentPanel({
+  appointment,
+  treatments,
+  variants,
+  onClose,
+}: AppointmentPanelProps) {
   return (
     <SidePanel open={!!appointment} onOpenChange={(open) => !open && onClose()}>
       {appointment && (
@@ -62,6 +70,7 @@ export function AppointmentPanel({ appointment, treatments, onClose }: Appointme
           key={`${appointment.id}-${appointment.scheduled_at}-${appointment.duration_min}`}
           appointment={appointment}
           treatments={treatments}
+          variants={variants}
         />
       )}
     </SidePanel>
@@ -71,9 +80,11 @@ export function AppointmentPanel({ appointment, treatments, onClose }: Appointme
 function PanelBody({
   appointment,
   treatments,
+  variants,
 }: {
   appointment: AppointmentRow
   treatments: BillingTreatment[]
+  variants: VariantOption[]
 }) {
   const start = new Date(appointment.scheduled_at)
   const end = new Date(start.getTime() + appointment.duration_min * 60_000)
@@ -81,6 +92,8 @@ function PanelBody({
   const [date, setDate] = useState(toDateInput(start))
   const [time, setTime] = useState(toTimeInput(start))
   const [notes, setNotes] = useState(appointment.notes ?? '')
+  const [treatmentId, setTreatmentId] = useState(appointment.treatment_id ?? '')
+  const [variantId, setVariantId] = useState(appointment.variant_id ?? '')
   const [error, setError] = useState<string | null>(null)
   const [isPending, startTransition] = useTransition()
 
@@ -107,6 +120,15 @@ function PanelBody({
   const timeChanged =
     !Number.isNaN(newStart.getTime()) && newStart.toISOString() !== appointment.scheduled_at
   const notesChanged = notes.trim() !== (appointment.notes ?? '')
+
+  // Los inactivos solo se ofrecen si son el servicio actual de la cita.
+  const serviceOptions = treatments.filter((t) => t.is_active || t.id === appointment.treatment_id)
+  const variantChoices = variants.filter((v) => v.treatment_id === treatmentId)
+  const serviceChanged =
+    !!treatmentId &&
+    (treatmentId !== (appointment.treatment_id ?? '') ||
+      variantId !== (appointment.variant_id ?? ''))
+  const serviceReady = !!treatmentId && (variantChoices.length === 0 || !!variantId)
 
   return (
     <>
@@ -170,6 +192,61 @@ function PanelBody({
             )}
           </section>
         )}
+
+        <section className="space-y-2">
+          <Label htmlFor="panel-service">Servicio</Label>
+          <select
+            id="panel-service"
+            value={treatmentId}
+            disabled={isPending}
+            onChange={(e) => {
+              setTreatmentId(e.target.value)
+              setVariantId('')
+            }}
+            className="h-9 w-full rounded-md border bg-background px-2 text-sm"
+          >
+            {!treatmentId && <option value="">Sin servicio</option>}
+            {serviceOptions.map((t) => (
+              <option key={t.id} value={t.id}>
+                {t.name}
+              </option>
+            ))}
+          </select>
+          {variantChoices.length > 0 && (
+            <select
+              aria-label="Sesión o bono"
+              value={variantId}
+              disabled={isPending}
+              onChange={(e) => setVariantId(e.target.value)}
+              className="h-9 w-full rounded-md border bg-background px-2 text-sm"
+            >
+              <option value="">Elige sesión o bono…</option>
+              {variantChoices.map((v) => (
+                <option key={v.id} value={v.id}>
+                  {v.name} · {v.duration_min} min · {formatEuro(v.price_eur)}
+                </option>
+              ))}
+            </select>
+          )}
+          {serviceChanged && (
+            <div className="space-y-1">
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                disabled={isPending || !serviceReady}
+                onClick={() =>
+                  run(() => updateAppointmentService(appointment.id, treatmentId, variantId || null))
+                }
+              >
+                Guardar servicio
+              </Button>
+              <p className="text-xs text-muted-foreground">
+                La duración pasa a ser la del nuevo servicio.
+              </p>
+            </div>
+          )}
+        </section>
 
         <section className="space-y-2">
           <Label htmlFor="panel-date">Cambiar fecha y hora</Label>

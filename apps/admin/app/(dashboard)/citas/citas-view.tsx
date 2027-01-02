@@ -56,6 +56,7 @@ export function CitasView({ appointments, treatments, patients, variants }: Cita
         <WeekCalendar
           appointments={appointments}
           treatments={treatments}
+          variants={variants}
           onSlotClick={openPanel}
           onShowList={() => setMode('list')}
         />

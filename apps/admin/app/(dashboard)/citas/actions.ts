@@ -109,6 +109,53 @@ export async function updateAppointmentNotes(id: string, notes: string) {
   revalidatePath('/citas')
 }
 
+/** Cambia el servicio (y la variante) de una cita; la duración pasa a ser la del nuevo servicio. */
+export async function updateAppointmentService(
+  id: string,
+  treatmentId: string,
+  variantId: string | null
+) {
+  await verifySession()
+
+  const { data: treatment, error: treatmentError } = await supabaseAdmin
+    .from('treatments')
+    .select('id, duration_min')
+    .eq('id', treatmentId)
+    .single()
+  if (treatmentError || !treatment) throw new Error('Tratamiento no válido.')
+
+  let durationMin: number = treatment.duration_min
+  if (variantId) {
+    const { data: variant, error: variantError } = await supabaseAdmin
+      .from('treatment_variants')
+      .select('duration_min')
+      .eq('id', variantId)
+      .eq('treatment_id', treatmentId)
+      .single()
+    if (variantError || !variant) throw new Error('Variante no válida.')
+    durationMin = variant.duration_min
+  }
+
+  const { data: current, error: fetchError } = await supabaseAdmin
+    .from('appointments')
+    .select('status, scheduled_at')
+    .eq('id', id)
+    .single()
+  if (fetchError) throw new Error(fetchError.message)
+
+  if (current.status === 'pending' || current.status === 'confirmed') {
+    await assertSlotFree(new Date(current.scheduled_at), durationMin, id)
+  }
+
+  const { error } = await supabaseAdmin
+    .from('appointments')
+    .update({ treatment_id: treatmentId, variant_id: variantId, duration_min: durationMin })
+    .eq('id', id)
+  if (error) throw new Error(error.message)
+
+  revalidatePath('/citas')
+}
+
 export interface CreateAppointmentInput {
   /** Paciente existente; si es null, se crea uno con `newPatient`. */
   patient_id: string | null
